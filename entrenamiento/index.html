@@ -106,11 +106,11 @@ fbq('track', 'PageView');
 <main class="wrap">
   <div class="logo"><img src="../logo-avatar-ads.webp" alt="Avatar Ads"></div>
 
-  <!-- Copy A/B del título y subtítulo: del usuario (7 nov 2026, 2.ª versión). El subtítulo B no lleva "Claude lo hace todo" porque su título ya nombra a Claude -->
-  <h1 id="titulo" data-a="Descubre cómo crear <span class='b'>ads hiperrealistas</span> y decenas de variaciones que escalen tus ventas o las de tus clientes." data-b="Descubre cómo convertí a Claude en <span class='b'>mi director creativo</span>: ads hiperrealistas y decenas de variaciones para testear."></h1>
+  <!-- Copy A/B del título y subtítulo. Título A: aprobado el 14 dic 2026. Título B y subtítulos: del 7 nov 2026 (2.ª versión); el subtítulo B no lleva "Claude lo hace todo" porque su título nombra a Claude -->
+  <h1 id="titulo" data-a="Mi proceso exacto para crear <span class='b'>anuncios con IA que sí venden</span>, los mismos que negocios me pagan por crearles." data-b="Descubre cómo convertí a Claude en <span class='b'>mi director creativo</span>: ads hiperrealistas y decenas de variaciones para testear."></h1>
   <p class="sub" id="sub" data-a="Claude lo hace todo. Ads que no parecen IA, sin herramientas costosas ni experiencia técnica." data-b="Ads que no parecen IA, sin herramientas costosas ni experiencia técnica."></p>
 
-  <!-- Imagen: poner el archivo en landing/entrenamiento/imagen.webp -->
+  <!-- Imagen: poner el archivo en marketing/embudos/landing/entrenamiento/imagen.webp -->
   <button type="button" class="img abrir" aria-label="Quiero ver el entrenamiento gratis">
     <img id="portada" src="imagen.webp?v=2" alt="" onerror="this.parentNode.classList.add('vacia');this.remove()">
     <span class="ph">imagen.webp pendiente</span>
@@ -169,7 +169,7 @@ fbq('track', 'PageView');
 <script>
 (function(){
   // ====== Configuración ======
-  var ENDPOINT  = "https://n8n-visasidv.onrender.com/webhook/avatar-ads-registro";   // webhook de n8n: hoja, Brevo, Meta CAPI y Telegram (tracking/registro/LEEME.md)
+  var ENDPOINT  = "https://n8n-visasidv.onrender.com/webhook/avatar-ads-registro";   // webhook de n8n: hoja, Brevo, Meta CAPI y Telegram (otros/tracking/registro/LEEME.md)
   var SIGUIENTE = "../demo/";    // página del entrenamiento (video demo); por crear
   var VARIANTES = ["A","B"];
   function cookie(n){ var m = document.cookie.match(new RegExp("(?:^|; )" + n + "=([^;]*)")); return m ? decodeURIComponent(m[1]) : ""; }
