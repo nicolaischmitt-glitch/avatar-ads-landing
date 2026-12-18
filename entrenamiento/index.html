@@ -106,9 +106,9 @@ fbq('track', 'PageView');
 <main class="wrap">
   <div class="logo"><img src="../logo-avatar-ads.webp" alt="Avatar Ads"></div>
 
-  <!-- Copy A/B del título y subtítulo. Título A: aprobado el 14 dic 2026. Título B y subtítulos: del 7 nov 2026 (2.ª versión); el subtítulo B no lleva "Claude lo hace todo" porque su título nombra a Claude -->
-  <h1 id="titulo" data-a="Mi proceso exacto para crear <span class='b'>anuncios con IA que sí venden</span>, los mismos que negocios me pagan por crearles." data-b="Descubre cómo convertí a Claude en <span class='b'>mi director creativo</span>: ads hiperrealistas y decenas de variaciones para testear."></h1>
-  <p class="sub" id="sub" data-a="Claude lo hace todo. Ads que no parecen IA, sin herramientas costosas ni experiencia técnica." data-b="Ads que no parecen IA, sin herramientas costosas ni experiencia técnica."></p>
+  <!-- Título aprobado el 14 dic 2026. Sin split test desde el 18 dic 2026 (solo versión A). Para volver a testear: añadir data-b aquí y "B" en VARIANTES -->
+  <h1 id="titulo" data-a="Mi proceso exacto para crear <span class='b'>anuncios con IA que sí venden</span>, los mismos que negocios me pagan por crearles."></h1>
+  <p class="sub" id="sub" data-a="Claude lo hace todo. Ads que no parecen IA, sin herramientas costosas ni experiencia técnica."></p>
 
   <!-- Imagen: poner el archivo en marketing/embudos/landing/entrenamiento/imagen.webp -->
   <button type="button" class="img abrir" aria-label="Quiero ver el entrenamiento gratis">
@@ -171,14 +171,14 @@ fbq('track', 'PageView');
   // ====== Configuración ======
   var ENDPOINT  = "https://n8n-visasidv.onrender.com/webhook/avatar-ads-registro";   // webhook de n8n: hoja, Brevo, Meta CAPI y Telegram (otros/tracking/registro/LEEME.md)
   var SIGUIENTE = "../demo/";    // página del entrenamiento (video demo); por crear
-  var VARIANTES = ["A","B"];
+  var VARIANTES = ["A"];
   function cookie(n){ var m = document.cookie.match(new RegExp("(?:^|; )" + n + "=([^;]*)")); return m ? decodeURIComponent(m[1]) : ""; }
 
-  // ====== A/B test del título (50/50, se recuerda en el navegador; ?v=A o ?v=B para previsualizar) ======
+  // ====== Versión del título (hoy solo A; con más versiones en VARIANTES se reparte al azar y se recuerda en el navegador) ======
   var q = new URLSearchParams(location.search), v = (q.get("v")||"").toUpperCase();
   if (VARIANTES.indexOf(v) < 0) {
     try { v = localStorage.getItem("aa_var_titulo"); } catch(e){}
-    if (VARIANTES.indexOf(v) < 0) v = VARIANTES[Math.random() < .5 ? 0 : 1];
+    if (VARIANTES.indexOf(v) < 0) v = VARIANTES[Math.floor(Math.random() * VARIANTES.length)];
     try { localStorage.setItem("aa_var_titulo", v); } catch(e){}
   }
   var ej = q.get("img"); if (/^\d$/.test(ej||"")) document.getElementById("portada").src = "_ejemplos/" + ej + ".webp";   // solo para previsualizar opciones de imagen
