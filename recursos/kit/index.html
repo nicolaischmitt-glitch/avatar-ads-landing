@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Avatar Ads · Kit de Arranque</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFFFFF">
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '602723701857782');
+fbq('track', 'PageView');
+</script>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "z7lfue19rh");
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#FFFFFF;--bg-2:#F5F7F4;--neon:#C5F740;--accent:#2A5A44;--white:#0B120D;--text-2:#2B332D;--meta:#5E675F;--forest:#305E4A;--line:#D8DED7;
+    --display:"Archivo",system-ui,sans-serif;--body:"Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text-2);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden}
+  button,a.btn{font:inherit;cursor:pointer;border:0;background:none;color:inherit;text-decoration:none}
+  .wrap{max-width:720px;margin:0 auto;padding:18px 20px 60px}
+  .logo{background:#020604;border-radius:16px;padding:12px 0}
+  .logo img{display:block;margin:0 auto;height:44px;width:auto}
+  h1{font-family:var(--display);font-stretch:112%;font-weight:800;color:var(--white);letter-spacing:-.025em;line-height:1.08;font-size:clamp(30px,7vw,44px);text-align:center}
+  h1{margin-top:26px}
+  .sub{text-align:center;margin:14px auto 0;max-width:540px;color:var(--text-2)}
+  h2{font-family:var(--display);font-stretch:108%;font-weight:800;color:var(--white);letter-spacing:-.02em;font-size:clamp(23px,5vw,30px);line-height:1.15;margin:54px 0 8px}
+  h2 .n{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--accent);letter-spacing:.12em;display:block;margin-bottom:6px}
+  p.lead{color:var(--text-2);margin-bottom:16px}
+  .card{background:var(--bg-2);border:1px solid var(--line);border-radius:16px;padding:18px}
+  /* flujo */
+  ol.flow{list-style:none;counter-reset:s;display:grid;gap:10px;margin-top:6px}
+  ol.flow li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:12px;background:var(--bg-2);border:1px solid var(--line);border-radius:14px;padding:13px 14px;align-items:start}
+  ol.flow li::before{content:counter(s);font-family:var(--mono);font-size:13px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--forest);color:var(--meta)}
+  ol.flow li.kit{border-color:var(--accent);background:#F1F8E4}
+  ol.flow li.kit::before{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
+  ol.flow b{color:var(--white);font-weight:600}
+  ol.flow small{display:block;color:var(--meta);font-size:14px;line-height:1.5;margin-top:2px}
+  .chip{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+  .legend{font-size:14px;color:var(--meta);margin-top:12px}
+  /* prompts */
+  .tabs{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:3px;margin:4px 0 14px;background:var(--bg-2)}
+  .tabs button{padding:7px 18px;border-radius:99px;font-size:14px;color:var(--meta)}
+  .tabs button[aria-pressed="true"]{background:var(--neon);color:#0a1005;font-weight:600}
+  .how{display:grid;gap:8px;margin:0 0 14px;list-style:none}
+  .how li{padding-left:22px;position:relative;font-size:15px}
+  .how li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--forest)}
+  .how b{color:var(--white);font-weight:600}
+  .pbox{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#FAFBF9}
+  .phead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--bg-2)}
+  .phead span{font-family:var(--mono);font-size:12px;color:var(--meta);letter-spacing:.06em}
+  .copy{background:var(--neon);color:#0a1005;font-weight:600;font-size:14px;padding:9px 18px;border-radius:99px;white-space:nowrap}
+  .copy.ok{background:var(--accent);color:#fff}
+  pre.json{font-family:var(--mono);font-size:12.5px;line-height:1.55;color:#1d2520;padding:14px;max-height:340px;overflow:auto;white-space:pre-wrap;word-break:break-word;margin:0;-webkit-overflow-scrolling:touch}
+  pre.json mark{background:#EAF7BE;color:#1d3a0a;border-bottom:1.5px dashed var(--accent);border-radius:3px;padding:0 2px;outline:none;cursor:text}
+  pre.json mark:focus{background:#D9F28A}
+  .hint{font-size:13.5px;color:var(--meta);margin-top:8px}
+  .hint mark{background:#EAF7BE;color:#1d3a0a;border-bottom:1px dashed var(--accent);border-radius:3px;padding:0 4px}
+  .warn{border-left:3px solid var(--accent);padding:4px 0 4px 14px;margin:14px 0 0;font-size:15px}
+  .warn b{color:var(--white)}
+  /* checklist */
+  .check{list-style:none;display:grid;gap:8px;margin-top:8px}
+  .check label{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start;background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
+  .check input{appearance:none;width:22px;height:22px;border:1.5px solid var(--forest);border-radius:6px;margin-top:1px;display:grid;place-content:center}
+  .check input:checked{background:var(--accent);border-color:var(--accent)}
+  .check input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+  .check b{color:var(--white);font-weight:600}
+  .check small{display:block;color:var(--meta);font-size:14px;line-height:1.45}
+  h3{font-family:var(--display);font-weight:700;color:var(--white);font-size:17px;margin:22px 0 4px}
+  .goal{margin-top:18px;border:1px solid var(--accent);border-radius:14px;padding:14px 16px;background:#F1F8E4;font-size:15.5px}
+  .goal b{color:var(--white)}
+  details.why{margin-top:12px;border:1px solid var(--line);border-radius:14px;background:var(--bg-2)}
+  details.why summary{cursor:pointer;padding:12px 16px;font-weight:600;color:var(--white);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  details.why summary::-webkit-details-marker{display:none}
+  details.why summary::after{content:"+";font-family:var(--mono);color:var(--accent);font-size:18px}
+  details.why[open] summary::after{content:"\2212"}
+  details.why .in{padding:0 16px 14px}
+  details.why .how{margin:0}
+  .script{display:grid;gap:10px;margin:14px 0}
+  .script .row{display:grid;grid-template-columns:92px 1fr;gap:12px;background:var(--bg-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .script .k{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);line-height:1.4}
+  .script .k small{display:block;color:var(--meta);text-transform:none;letter-spacing:0;font-size:12px}
+  .script .t{color:var(--white);font-weight:500}
+  .script .t small{display:block;color:var(--meta);font-weight:400;font-size:13.5px;margin-top:2px}
+  .fix{display:grid;gap:8px;margin-top:8px}
+  .fix div{background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px}
+  .fix b{color:var(--white);font-weight:600;display:block;margin-bottom:2px}
+  .biz{display:grid;gap:10px;margin-top:10px}
+  .biz div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
+  .biz b{color:var(--white);display:block;margin-bottom:4px;font-size:15px}
+  .biz code{font-family:var(--mono);font-size:12.5px;color:#1d2520;display:block;margin-top:4px;line-height:1.5}
+  .biz span.l{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);display:block;margin-top:8px}
+  @media(max-width:480px){.script .row{grid-template-columns:1fr;gap:4px}}
+  .ex{margin:16px 0 0;display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:start;border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--bg-2)}
+  .ex img,.ex video{width:100%;border-radius:10px;display:block;background:#000;aspect-ratio:9/16;object-fit:cover}
+  .ex .tt{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+  .ex p{font-size:15px;margin:0 0 8px}
+  .ex p b{color:var(--white)}
+  .ex .src{font-size:13px;color:var(--meta)}
+  @media(max-width:480px){.ex{grid-template-columns:116px 1fr;gap:12px;padding:12px}.ex p{font-size:14px}}
+  /* cta */
+  .cta{margin-top:54px;text-align:center;border:1px solid var(--accent);border-radius:20px;padding:28px 20px;background:var(--bg-2)}
+  .cta h2{margin:0 0 10px}
+  .cta p{max-width:520px;margin:0 auto 18px}
+  .btn{display:inline-block;padding:14px 26px;border-radius:99px;font-weight:600}
+  .btn.main{background:var(--neon);color:#0a1005}
+  .btn.ghost{border:1px solid var(--accent);color:var(--accent);margin-top:10px}
+  footer{margin-top:34px;text-align:center;font-size:13px;color:var(--meta)}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:#0B120D;color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center;z-index:9}
+  .toast.on{opacity:1;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo"><img src="../../logo-avatar-ads.webp" alt="Avatar Ads"></div>
+  <h1>El flujo completo que uso para crear anuncios con IA</h1>
+  <p class="sub">Con los tres prompts para copiar y el checklist que uso para que un clip hecho con IA se vea como un video grabado con un iPhone.</p>
+
+  <!-- 1 · FLUJO -->
+  <h2><span class="n">01 · EL FLUJO</span>De la idea al anuncio, en 7 pasos</h2>
+  <p class="lead">Así se produce un anuncio de IA. Los pasos marcados en verde los tienes completos en esta página.</p>
+  <ol class="flow">
+    <li><div><b>Guion corto</b><small>Un hook, un desarrollo y un cierre con CTA. Se divide en frases de unas 14 a 18 palabras: cada una será un clip de 8 segundos. Abajo tienes un ejemplo hecho (sección 02).</small></div></li>
+    <li class="kit"><div><b>Imagen del avatar</b><span class="chip">Prompt 1</span><small>Se crea desde cero con Nano Banana Pro. Es el primer frame de todos los clips: de ahí salen su cara, su ropa y su lugar.</small></div></li>
+    <li class="kit"><div><b>Clips de voz</b><span class="chip">Prompt 2</span><small>En Google Flow, la imagen del avatar más una frase por clip. Un clip por frase, cada uno con su propio prompt.</small></div></li>
+    <li class="kit"><div><b>B-rolls</b><span class="chip">Prompt 3</span><small>Tomas de apoyo que cuentan lo que dice el avatar. Cada una empieza por una imagen y después se anima en Flow; nunca de texto directo a video.</small></div></li>
+    <li><div><b>Voz limpia y unión de clips</b><small>Se nivela el volumen de cada clip, se quita el ruido y se unen con cortes ajustados para que suenen como una sola grabación. Sección 08.</small></div></li>
+    <li><div><b>Edición</b><small>Subtítulos, B-rolls en su momento, música muy baja y el CTA final. Sección 08.</small></div></li>
+    <li><div><b>Publicar y comparar</b><small>Subes varias versiones a Meta y dejas que los números decidan cuál sigue. Sección 08.</small></div></li>
+  </ol>
+  <p class="goal"><b>Tu primera meta:</b> un clip de 8 segundos con tu avatar diciendo tu hook, sin estática y con las manos bien. Cuando lo tengas, ya tienes el corazón de tu primer anuncio. Solo necesitas una cuenta de Google con acceso a Google Flow.</p>
+
+  <!-- GUION -->
+  <h2><span class="n">02 · EL GUION</span>Qué decir en 30 segundos</h2>
+  <p class="lead">Un clip sin guion es un juguete. Esta es la estructura mínima, con un ejemplo ya armado para un consultorio dental (negocio de ejemplo). Cada frase es un clip, y cada clip tiene un solo trabajo.</p>
+  <div class="script">
+    <div class="row"><div class="k">1 · Hook<small>~6 s</small></div><div class="t">Si tu consultorio dental pone anuncios y nadie agenda, mira esto.<small>Habla del problema de quien ve el anuncio, no de ti. Es la frase que decide si siguen mirando.</small></div></div>
+    <div class="row"><div class="k">2 · Tensión<small>~6 s</small></div><div class="t">Casi siempre no es el presupuesto: es que todos tus anuncios dicen lo mismo.<small>Una razón distinta a la que ya sospechan.</small></div></div>
+    <div class="row"><div class="k">3 · Solución<small>~8 s</small></div><div class="t">Prueba un anuncio donde alguien habla de un solo problema, con las palabras de tus pacientes.<small>Una sola idea, concreta y que puedan hacer hoy.</small></div></div>
+    <div class="row"><div class="k">4 · CTA<small>~6 s</small></div><div class="t">Escríbenos por WhatsApp y te contamos cómo agendar tu valoración.<small>Una sola acción, la misma en todas las versiones.</small></div></div>
+  </div>
+  <p class="hint">Son unos 26 segundos de voz. Las frases cortas van en clips de 6 segundos; la más larga, en uno de 8. Regla práctica: para un clip de 8 segundos, entre 14 y 18 palabras.</p>
+  <h3>Prueba 3 hooks con el mismo avatar</h3>
+  <p class="lead">Aquí es donde la IA te ahorra más: el cuerpo del anuncio (clips 2, 3 y 4) no cambia, y solo generas de nuevo el clip 1. Mismo avatar, misma voz, tres arranques distintos:</p>
+  <ul class="how">
+    <li><b>Pregunta:</b> «¿Pones anuncios en tu consultorio y nadie agenda?»</li>
+    <li><b>Afirmación directa:</b> «Tus anuncios dicen lo mismo que los de tu competencia.»</li>
+    <li><b>Error común:</b> «El error que cometen casi todos los consultorios al anunciarse.»</li>
+  </ul>
+  <p class="hint">Cambia una sola cosa por versión. Si cambias el hook y el cierre a la vez, no sabrás cuál funcionó.</p>
+
+  <!-- 2 · PROMPT 1 -->
+  <h2><span class="n">03 · PROMPT 1</span>La imagen del avatar</h2>
+  <p class="lead">Se pide un frame de video de iPhone, no una foto. Por eso se ve real: piel con textura, luz natural, un lugar vivido y las manos visibles.</p>
+  <div class="tabs" role="group" aria-label="Género del avatar">
+    <button data-g="m" aria-pressed="true">Hombre</button>
+    <button data-g="f" aria-pressed="false">Mujer</button>
+  </div>
+  <ul class="how">
+    <li><b>Edita lo resaltado en verde:</b> toca el texto y cámbialo. Mínimo cambia la ciudad, la edad y el rasgo propio; si no, todos tendrán el mismo avatar.</li>
+    <li><b>Pégalo en Nano Banana Pro</b> (en Flow o en la app de Gemini) y pon 9:16 también en su interfaz, porque algunos modos ignoran el formato del prompt.</li>
+    <li><b>Genera 4 variaciones</b> y elige la mejor. Se guarda con el nombre <code>avatar.jpg</code>: es la imagen de referencia del Prompt 2.</li>
+  </ul>
+  <div class="pbox">
+    <div class="phead"><span>PROMPT 1 · IMAGEN DEL AVATAR</span><button class="copy" data-copy="p1">Copiar</button></div>
+    <pre class="json" id="p1"></pre>
+  </div>
+  <p class="warn"><b>Si Flow lo bloquea</b> por sus políticas, prueba el mismo prompt en la app de Gemini o en Google AI Studio. Evita escribir cosas como «indistinguishable from a real recording» o describir el cuerpo.</p>
+
+  <div class="ex">
+    <img src="ejemplos/avatar-oficina.jpg" alt="Avatar creado con una versión anterior del Prompt 1: hombre de camisa verde en una oficina luminosa" loading="lazy">
+    <div>
+      <div class="tt">Resultado real</div>
+      <p><b>Este avatar salió de esta estructura.</b> Es el de uno de nuestros anuncios y se creó con una versión anterior de este mismo prompt. Fíjate en lo que se pidió y está ahí: poros y arrugas en la tela, luz pareja desde delante, manos relajadas y visibles, un objeto desenfocado en primer plano y espacio libre arriba.</p>
+      <p class="src">Una persona de IA, no una persona real.</p>
+    </div>
+  </div>
+  <details class="why" open>
+    <summary>Por qué funciona</summary>
+    <div class="in"><ul class="how">
+      <li><b>Pide un frame de video, no una foto.</b> Así evitas la estética de banco de imágenes y de estudio.</li>
+      <li><b>Imperfección controlada:</b> poros, asimetría, arrugas de la ropa, ruido de sensor. Lo perfecto es lo que delata a la IA.</li>
+      <li><b>Luz frontal pareja.</b> La ventana va delante, detrás del teléfono. Si aparece al lado, el modelo deja media cara en sombra.</li>
+      <li><b>Una cara concreta, no una promedio.</b> Con «hombre latino de 35 años» salen casi siempre las mismas caras. Por eso piden ciudad, forma de la cara y un rasgo propio.</li>
+      <li><b>Pensado para animarse:</b> boca cerrada (el clip no arranca a mitad de palabra) y manos visibles (de ahí saca Flow los gestos).</li>
+      <li><b>Espacio libre arriba</b> de la cabeza para poner títulos sin tapar la cara.</li>
+    </ul></div>
+  </details>
+
+  <!-- 3 · PROMPT 2 -->
+  <h2><span class="n">04 · PROMPT 2</span>El clip hablando</h2>
+  <p class="lead">Un clip por frase. La estructura no se toca: solo cambias la frase y los gestos. Todo lo demás (cámara fija, voz, sin texto en pantalla) ya está resuelto.</p>
+  <ul class="how">
+    <li><b>En Google Flow</b> adjunta <code>avatar.jpg</code> como imagen inicial, pega el prompt y elige la duración en la interfaz: 8 segundos para unas 14 a 18 palabras.</li>
+    <li><b>Si le metes más texto del que cabe,</b> el avatar acelera y se nota. Mejor dos clips cortos que uno apretado.</li>
+    <li><b>No pidas que cuente con los dedos:</b> Flow se equivoca y repite dedos. Usa gestos abiertos de las manos.</li>
+    <li><b>Para el siguiente clip</b> cambia solo la frase y la sincronización de gestos. El perfil de voz va idéntico en todos los clips.</li>
+  </ul>
+  <div class="pbox">
+    <div class="phead"><span>PROMPT 2 · CLIP DE VOZ</span><button class="copy" data-copy="p2">Copiar</button></div>
+    <pre class="json" id="p2"></pre>
+  </div>
+  <div class="ex">
+    <video src="ejemplos/clip-hablando.mp4" poster="ejemplos/clip-hablando.jpg" controls playsinline preload="none"></video>
+    <div>
+      <div class="tt">Resultado real</div>
+      <p><b>Este clip se hizo con este método.</b> Son 6 segundos, hechos en Flow con el avatar de la sección anterior como imagen inicial. El prompt era una versión anterior: desde entonces mejoramos la voz y el audio, pero la estructura es la misma. Dale play y fíjate en las manos y en que no hay texto en pantalla.</p>
+      <p class="src">Es el primer clip de uno de nuestros anuncios, sin editar.</p>
+    </div>
+  </div>
+  <details class="why" open>
+    <summary>Por qué funciona</summary>
+    <div class="in"><ul class="how">
+      <li><b>La estructura no cambia nunca.</b> Solo cambian la frase y los gestos. Si cambias lo demás, cada clip se ve distinto.</li>
+      <li><b>El perfil de voz se repite palabra por palabra</b> en todos los clips. Cada clip se genera aparte y no ve a los demás, así que la voz solo coincide si el texto es idéntico.</li>
+      <li><b>El sonido se describe en positivo</b> («voz limpia y cercana») y nunca se nombran ruidos ni micrófonos. Nombrar un sonido, aunque sea para prohibirlo, puede invocarlo: con «sin tráfico» salió un claxon.</li>
+      <li><b>Los gestos citan las palabras</b> del diálogo («al decir "una fortuna", abre las dos manos»), así la mano se mueve con lo que dice.</li>
+      <li><b>Texto corto por clip.</b> Si le sobra texto, el avatar acelera y se nota.</li>
+    </ul></div>
+  </details>
+  <p class="hint">Este prompt usa el acento de Bogotá. El avatar del Prompt 1 y el del clip deben ser del mismo género (el botón de arriba también cambia este prompt).</p>
+
+  <!-- 4 · PROMPT 3 -->
+  <h2><span class="n">05 · PROMPT 3</span>El frame de un B-roll</h2>
+  <p class="lead">La misma lógica del avatar, pero sin persona: un frame de video de iPhone con un lugar real, algo desgastado y vivido, no un set de estudio.</p>
+  <ul class="how">
+    <li><b>El frame es el primer instante del video:</b> muestra el momento justo antes de la acción (la mano junto a la taza, no tomándola). Si ya muestra la acción, Flow la repite.</li>
+    <li><b>Genera 4 variaciones</b> baratas, elige una y anímala en Flow con 6 segundos y una sola acción. Una imagen cuesta mucho menos que un video, así que corrige aquí y no después.</li>
+    <li><b>Sin textos, logos ni pantallas legibles.</b> Si necesitas tu producto, adjunta su foto y pide que se replique idéntico.</li>
+  </ul>
+  <div class="pbox">
+    <div class="phead"><span>PROMPT 3 · FRAME DE B-ROLL</span><button class="copy" data-copy="p3">Copiar</button></div>
+    <pre class="json" id="p3"></pre>
+  </div>
+
+  <div class="ex">
+    <img src="ejemplos/broll-serum.jpg" alt="B-roll: gotero con sérum sobre una mano, frasco ALBA al fondo" loading="lazy">
+    <div>
+      <div class="tt">Resultado real</div>
+      <p><b>Así se ve un B-roll bien hecho.</b> Es una toma de uno de nuestros anuncios, con una marca de ejemplo. Tiene un lugar vivido, luz natural, la mano con textura real y la etiqueta del producto legible.</p>
+      <p class="src">Producto de ejemplo, marca ficticia.</p>
+    </div>
+  </div>
+  <details class="why" open>
+    <summary>Por qué funciona</summary>
+    <div class="in"><ul class="how">
+      <li><b>Empieza siempre por una imagen,</b> nunca por texto directo a video. Pedir el video directo gasta créditos en cada intento y da tomas que se ven de IA.</li>
+      <li><b>El frame es el primer instante.</b> Muestra la mano junto a la taza, no tomándola. Si ya ocurre la acción, Flow la repite.</li>
+      <li><b>Un lugar real y gastado,</b> con polvo, desorden y cosas fuera de lugar. Lo limpio y brillante se ve falso.</li>
+    </ul></div>
+  </details>
+  <details class="why">
+    <summary>Ejemplos para tu tipo de negocio</summary>
+    <div class="in">
+      <p class="hint" style="margin:0 0 6px">Copia estas frases en los campos verdes: el lugar del avatar (Prompt 1) y la toma del B-roll (Prompt 3).</p>
+      <div class="biz">
+        <div><b>Producto físico (café)</b>
+          <span class="l">Lugar del avatar</span><code>a bright kitchen in the early morning · background: a window, a coffee grinder, a wooden shelf with mugs, a plain wall</code>
+          <span class="l">B-roll</span><code>a close-up of a spoon held just above an open bag of coffee beans on a kitchen counter</code></div>
+        <div><b>Servicio local (consultorio dental)</b>
+          <span class="l">Lugar del avatar</span><code>a tidy dental office in the late morning · background: a window with blinds, a plain white wall, a small plant on a shelf, a dental chair partly visible and out of focus</code>
+          <span class="l">B-roll</span><code>a close-up of a hand just about to open a closed patient folder on a reception desk</code></div>
+        <div><b>Producto digital o infoproducto</b>
+          <span class="l">Lugar del avatar</span><code>a home office in the late morning · background: a window with sheer curtains, a bookshelf, a green plant, a plain wall</code>
+          <span class="l">B-roll</span><code>a laptop with a dark screen on a desk, a hand just above the keyboard, about to start typing</code></div>
+      </div>
+      <p class="warn"><b>Si tu anuncio muestra un producto físico</b>, adjunta su foto de frente en cada imagen y escribe el texto exacto de su etiqueta, siempre igual. Sin eso, el modelo inventa un producto distinto en cada imagen. Si la imagen gusta pero el producto salió un poco distinto, no la regeneres: edítala diciendo qué cambia y nombrando todo lo que no (la persona, la pose, las manos, el lugar, el encuadre y la luz).</p>
+    </div>
+  </details>
+
+  <!-- 5 · CHECKLIST -->
+  <h2><span class="n">06 · CHECKLIST</span>Qué revisar antes de aprobar</h2>
+  <p class="lead">Regenera solo lo que falle. Es mucho más barato que empezar de nuevo.</p>
+  <h3>En la imagen del avatar</h3>
+  <ul class="check">
+    <li><label><input type="checkbox"><span><b>Manos y dedos</b><small>Dos manos, cinco dedos cada una, sin dedos de más ni dobleces raros.</small></span></label></li>
+    <li><label><input type="checkbox"><span><b>Ojos y dientes</b><small>Ojos simétricos con brillo natural; dientes normales, sin fila de más.</small></span></label></li>
+    <li><label><input type="checkbox"><span><b>Piel y luz</b><small>Poros y textura visibles, sin piel de plástico. Los dos lados de la cara igual de iluminados.</small></span></label></li>
+    <li><label><input type="checkbox"><span><b>Fondo</b><small>Ninguna letra inventada en carteles, libros o pantallas.</small></span></label></li>
+  </ul>
+  <h3>En cada clip</h3>
+  <ul class="check">
+    <li><label><input type="checkbox"><span><b>Escucha el audio completo</b><small>Sin estática, sin zumbido ni ruidos de fondo. Si trae estática, se regenera solo ese clip.</small></span></label></li>
+    <li><label><input type="checkbox"><span><b>La voz y el acento</b><small>El mismo timbre y el mismo acento que el clip anterior.</small></span></label></li>
+    <li><label><input type="checkbox"><span><b>Dice la frase exacta</b><small>Sin palabras cambiadas, comidas ni añadidas.</small></span></label></li>
+    <li><label><input type="checkbox"><span><b>Sin texto en pantalla</b><small>Ningún subtítulo ni letras generadas por el modelo.</small></span></label></li>
+    <li><label><input type="checkbox"><span><b>Las manos se mueven con lo que dice</b><small>Gestos abiertos y fluidos, sin brazos rígidos y sin contar con los dedos.</small></span></label></li>
+    <li><label><input type="checkbox"><span><b>Mismo encuadre y misma luz</b><small>Que el clip se vea como parte de la misma grabación que los demás.</small></span></label></li>
+  </ul>
+
+  <h2><span class="n">07 · SI ALGO FALLA</span>Si pasa esto, haz esto</h2>
+  <p class="lead">Casi nada se arregla empezando de cero. Se cambia lo mínimo y se regenera solo la pieza que falló.</p>
+  <div class="fix">
+    <div><b>El avatar cuenta con los dedos o los repite</b>Quita cualquier gesto de contar y usa solo gestos abiertos de las manos. Regenera ese clip.</div>
+    <div><b>El clip trae estática, zumbido o un ruido que no pediste</b>Regenera solo ese clip. Y no escribas ruidos en el prompt, ni siquiera para prohibirlos.</div>
+    <div><b>La voz o el acento cambia entre clips</b>Comprueba que el perfil de voz esté idéntico, palabra por palabra, en todos los prompts. Regenera el que suene distinto.</div>
+    <div><b>La cara, la ropa o el lugar cambian entre clips</b>Adjunta siempre la misma imagen del avatar y no cambies nada de su descripción entre clips.</div>
+    <div><b>El avatar habla acelerado</b>Tiene demasiado texto para la duración. Divide la frase en dos clips o elige una duración más larga.</div>
+    <div><b>Aparecen subtítulos o letras en pantalla</b>Regenera ese clip. Las restricciones lo piden, pero no lo garantizan.</div>
+    <div><b>Media cara queda en sombra</b>La ventana se coló a un lado. En el prompt debe estar delante del avatar, detrás del teléfono.</div>
+    <div><b>Todos tus avatares salen con la misma cara</b>Cambia la ciudad, la edad y el rasgo propio. Una descripción genérica lleva al modelo a su cara promedio.</div>
+    <div><b>Se ve falso o de plástico</b>Revisa que no hayas borrado las líneas de piel con textura y de imperfecciones. Genera 4 variaciones y elige la que tenga poros y arrugas en la ropa.</div>
+    <div><b>El B-roll repite la acción dos veces</b>El frame de partida ya mostraba la acción en curso. Genera otro frame del momento justo antes.</div>
+    <div><b>Flow bloquea la imagen</b>Prueba el mismo prompt en la app de Gemini o en Google AI Studio. Si sigue, borra la última línea de la lista «negative» (la de «a likeness of any real or famous person») y vuelve a intentar.</div>
+  </div>
+
+  <h2><span class="n">08 · UNIR, EDITAR, PUBLICAR</span>Los pasos finales</h2>
+  <h3>Unir y limpiar (paso 5)</h3>
+  <ul class="how">
+    <li><b>Escucha cada clip completo</b> antes de unirlos. Un clip con estática arruina todo el anuncio.</li>
+    <li><b>Iguala el volumen de cada clip</b> uno por uno, no solo el del resultado final. Si no, la voz sube y baja entre frases.</li>
+    <li><b>Recorta el silencio</b> al inicio y al final de cada clip para que los cortes sean ajustados y se sientan como una sola toma.</li>
+    <li><b>Si la voz trae eco o zumbido,</b> pásala por una herramienta de limpieza de voz (por ejemplo, Adobe Podcast). Funciona mejor con un solo audio con todas las frases que clip por clip.</li>
+  </ul>
+  <h3>Editar (paso 6)</h3>
+  <ul class="how">
+    <li><b>Subtítulos siempre,</b> fáciles de leer y que no se parezcan a ningún otro elemento gráfico del anuncio.</li>
+    <li><b>Los B-rolls entran cuando el avatar menciona lo que muestran,</b> y duran 2 a 3 segundos. Después el avatar vuelve a cámara.</li>
+    <li><b>Música muy baja,</b> que casi no se note. Nunca por encima de la voz.</li>
+    <li><b>Un solo CTA,</b> claro, en el último clip.</li>
+  </ul>
+  <h3>Publicar y comparar (paso 7)</h3>
+  <ul class="how">
+    <li><b>Una versión por hook,</b> con el mismo cuerpo del anuncio. Un solo cambio por versión.</li>
+    <li><b>Mismo conjunto de anuncios,</b> misma audiencia y mismo presupuesto, para que la comparación sea justa.</li>
+    <li><b>Decide por costo por resultado</b> (venta, lead o mensaje), no por likes ni por clics. Y no decidas con pocos datos: deja que cada versión junte impresiones suficientes.</li>
+  </ul>
+
+  <!-- CTA -->
+  <section class="cta">
+    <h2>¿Y si no quieres armar cada paso a mano?</h2>
+    <p>Aquí tienes lo que más se nota en pantalla. Lo que más tiempo toma son el guion, la voz limpia y la edición, y esos los guía y automatiza el Sistema Avatar Ads, de la idea al anuncio editado.</p>
+    <a class="btn main" id="cta-sistema" href="https://avatarads.droilab.com/?utm_source=kit&utm_medium=whatsapp&utm_campaign=kit-arranque">Ver el Sistema Avatar Ads</a><br>
+    <a class="btn ghost" id="cta-wa" href="https://wa.me/593990763150?text=Hola%20Nicolai%2C%20estoy%20probando%20el%20kit%20y%20tengo%20una%20duda">Escríbeme una duda por WhatsApp</a>
+  </section>
+  <footer>Avatar Ads · Kit de Arranque</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var g = "m";
+  var M = "\u27e6", E = "\u27e7";            // marcas de los campos editables
+  var mk = function(s){ return M + s + E; };
+
+  /* ---------- Prompt 1 · imagen del avatar ---------- */
+  var AV = {
+    m: { he:"he", him:"him", his:"his", himself:"himself", noun:"man",
+      origin:"Medell\u00edn, Colombia", age:"34",
+      face:"light olive skin with natural texture (visible pores, slight unevenness, faint under-eye lines), an oval face with a slightly broad jaw, a straight medium-width nose, thick dark eyebrows, dark brown eyes, a small scar through the left eyebrow, slight natural facial asymmetry",
+      hair:"short dark brown hair, a bit longer on top, a few loose strands on the forehead",
+      facial:"light stubble, a few days of growth", build:"medium build",
+      top:"a heather gray cotton crewneck sweater worn loosely, natural fabric wrinkles", style:"casual and tidy, nothing flashy, no visible logos",
+      position:"sitting at a desk, upper body leaning very slightly toward the camera",
+      hands:"resting on the desk in front of him, fingers relaxed, all fingers anatomically correct and fully visible",
+      place:"in his home office", loc:"a small home office in the late morning",
+      bg:"a window with sheer curtains, a green potted plant on a shelf, a bookshelf with a few books and a notebook, a plain off-white wall",
+      fg:"the edge of a laptop and a ceramic mug in the bottom corner", fill:"soft ambient light bouncing from the light walls of the office" },
+    f: { he:"she", him:"her", his:"her", himself:"herself", noun:"woman",
+      origin:"Bucaramanga, Colombia", age:"31",
+      face:"warm medium-tan skin with natural texture (visible pores, slight unevenness, faint under-eye lines), a heart-shaped face, a small rounded nose, softly arched brown eyebrows, hazel eyes, a small mole near the right cheekbone, slight natural facial asymmetry",
+      hair:"shoulder-length wavy dark brown hair, a few loose strands near the face",
+      facial:"none", build:"natural proportions",
+      top:"an olive green cotton button-up shirt worn relaxed, natural fabric wrinkles", style:"casual and tidy, nothing flashy, no visible logos",
+      position:"sitting at a kitchen table, upper body leaning very slightly toward the camera",
+      hands:"resting on the table in front of her, fingers relaxed, all fingers anatomically correct and fully visible",
+      place:"in her kitchen", loc:"a bright apartment kitchen in the late morning",
+      bg:"a window with a white blind, a small basil plant on the sill, wooden shelves with a few jars and plates, a plain light wall",
+      fg:"a glass of water and the corner of a notebook in the bottom corner", fill:"soft ambient light bouncing from the light walls of the kitchen" }
+  };
+  function p1(){
+    var a = AV[g];
+    return {
+      task: "Generate one photorealistic still frame in the style of a casual vertical selfie video an original fictional "+a.noun+" films of "+a.himself+" with "+a.his+" phone front camera, "+mk(a.place)+", to talk to "+a.his+" audience. It will be used as the first frame of a talking-head video, so it should feel candid and authentic, like a frame from an everyday phone video.",
+      output: { aspect_ratio:"9:16", orientation:"vertical", look:"raw, unedited iPhone front-camera video frame, not a professional photo" },
+      subject: {
+        identity: "an original, non-famous "+a.noun+" from "+mk(a.origin)+", "+mk(a.age)+" years old",
+        face: mk(a.face), hair: mk(a.hair), facial_hair: mk(a.facial),
+        accessories: "no glasses, no jewelry", build: a.build
+      },
+      wardrobe: { top: mk(a.top), style: a.style },
+      pose_and_expression: {
+        position: a.position,
+        gaze: "looking directly into the lens, making eye contact with the viewer",
+        expression: "calm, confident and friendly, a subtle natural half-smile, as if about to start talking; mouth closed or barely parted, relaxed jaw",
+        hands: a.hands,
+        posture: "shoulders relaxed and square to the camera, natural and unposed"
+      },
+      environment: {
+        location: mk(a.loc), background: mk(a.bg)+", uncluttered",
+        foreground: mk(a.fg)+", slightly out of focus",
+        atmosphere: "tidy, real, lived-in place, not a staged studio set"
+      },
+      camera: {
+        device: "iPhone front camera propped at chest-to-eye height, slightly below eye level",
+        lens: "wide-angle selfie lens (about 24mm equivalent) with its natural mild perspective",
+        framing: "medium close-up from the waist up, subject centered horizontally; "+a.his+" head sits in the upper-middle of the frame (eyes at about 38% of the frame height from the top), leaving clean empty space above "+a.his+" head for on-screen graphics",
+        focus: "face sharp, background softly in focus as a phone would render it (no artificial heavy bokeh)",
+        quality: "1080x1920 vertical video frame, slight phone sensor noise, mild compression, true-to-life colors"
+      },
+      lighting: {
+        key: "soft, diffused frontal daylight from a large window directly in front of "+a.him+", behind the phone, lighting "+a.his+" whole face evenly from the front",
+        fill: a.fill,
+        mood: "bright, clean and realistic; both sides of the face equally lit with the same brightness and no side shadows, only very soft natural shading under the chin and nose; accurate skin tones, low contrast"
+      },
+      realism_rules: [
+        "must look like a real person recorded on a phone, not AI-generated and not a stock photo",
+        "real skin texture, no smoothing, no beauty filter, no plastic or waxy skin",
+        "natural fabric folds and wrinkles on the clothes",
+        "correct human anatomy: two hands, five fingers each, natural proportions",
+        "realistic eyes with natural catchlights from the window in front of "+a.him,
+        "even, symmetrical illumination on the face, as when someone films "+a.himself+" facing a window"
+      ],
+      negative: [
+        "text, captions, subtitles, logos, watermarks, UI elements",
+        "side lighting, split lighting, one half of the face darker than the other, strong shadows on one side of the face, a window beside "+a.him+" lighting the face from the side",
+        "backlighting, silhouette, overexposed background",
+        "studio lighting, ring light reflections, cinematic color grading, heavy bokeh",
+        "extra or deformed fingers, distorted hands, asymmetrical eyes, warped face",
+        "smooth or airbrushed skin, 3D render, cartoon, illustration, CGI look",
+        "cluttered background, other people, mirrors",
+        "a likeness of any real or famous person"
+      ]
+    };
+  }
+
+  /* ---------- Prompt 2 · clip hablando ---------- */
+  function p2(){
+    var man = g === "m";
+    var timbre = "medium-timbre, warm " + (man ? "male" : "female") + " voice";
+    return {
+      scene: {
+        style: "hyper-realistic UGC shot on an iPhone, raw and unedited look",
+        camera: { shot:"locked-off static shot", movement:"no camera movement", framing:"keep exactly the same framing for the entire take", cuts:"a single take, no hard cuts", reframing:false },
+        character: {
+          reference_image:true,
+          identity_consistency:"match the avatar of the reference image exactly",
+          location_consistency:"match the location and the lighting of the reference image",
+          eye_contact:"direct eye contact with the camera"
+        },
+        performance: {
+          voice_profile: { language_accent:"Spanish with the accent of Bogot\u00e1, Colombia", timbre:timbre, delivery:"calm and conversational", tone:"warm, confident and serene" },
+          facial_expression:"natural smile, warmth and friendliness",
+          hand_gestures: {
+            enabled:true,
+            style:"visible, spontaneous and natural gestures with both hands in front of the torso",
+            synchronization: mk("when saying 'ya no rinden', gently shakes one open hand side to side; when saying 'el presupuesto', separates both hands slightly as if setting something aside; when saying 'el mismo creativo', moves both open hands calmly forward"),
+            body_language:"relaxed and dynamic posture, with fluid movements of hands, wrists and forearms; avoid staying stiff or motionless"
+          }
+        },
+        dialogue: {
+          speaker: man ? "man" : "woman",
+          script: mk("Si tus anuncios ya no rinden, casi nunca es el presupuesto: es el mismo creativo de hace semanas."),
+          must_follow_exactly:true, allow_rephrasing:false, allow_additional_words:false
+        },
+        visual_restrictions: {
+          subtitles:false, captions:false, on_screen_text:false, text_overlays:false, titles:false, added_logos:false, watermarks:false,
+          graphic_elements:false, visual_effects:false, transitions:false, filters:false, editing:false,
+          style:"completely raw, natural, unedited video",
+          rule:"Do not add subtitles, text, titles, graphics, visual effects, filters, transitions, animations or digital elements. No editing or post-production. Show only the avatar speaking and gesturing naturally in front of the camera."
+        },
+        audio: { voice_only:true, sound:"clean, clear and close voice", silence:"complete silence between phrases" }
+      },
+      instructions: [
+        "Use the character from the reference image.",
+        "Maintain direct eye contact with the camera.",
+        "Perform visible, natural gestures with both hands during the dialogue.",
+        "Synchronize the gestures with the meaning of the speech.",
+        "Avoid motionless hands, stiff arms and robotic movements.",
+        "Speak in Spanish with the accent of Bogot\u00e1, Colombia, with a "+timbre+", calm and conversational.",
+        "Follow the dialogue word for word, in Spanish.",
+        "Do not generate subtitles or any kind of on-screen text.",
+        "Do not add effects, transitions, filters or unrequested visual elements.",
+        "The only sound is the avatar's voice: clean, clear and close.",
+        "Match the avatar, the location and the lighting of the reference image, and keep the framing fixed for the whole take."
+      ]
+    };
+  }
+
+  /* ---------- Prompt 3 · frame de B-roll ---------- */
+  function p3(){
+    return {
+      task: "Generate one photorealistic still frame from a casual vertical video someone recorded with an iPhone: "+mk("a close-up of a ceramic mug on a wooden desk next to an open laptop, a hand resting beside the mug, about to pick it up")+". It will be the very first frame of a short B-roll clip: it shows the instant just before the action starts, not the action in progress or already finished. It must feel candid and authentic, like a frame from an everyday phone video, not a stock photo or an ad.",
+      output: { aspect_ratio:"9:16", orientation:"vertical", look:"raw, unedited iPhone video frame, not a professional photo" },
+      subject: mk("a hand resting flat on the desk beside a ceramic mug, fingers relaxed and anatomically correct; no face visible"),
+      environment: {
+        location: mk("a small home office desk in the late morning"),
+        details: mk("an open laptop with a dark screen, a notebook with no readable writing, a pen, a small green plant"),
+        atmosphere: "real, lived-in and slightly imperfect, like a real everyday place, not a staged set or a showroom"
+      },
+      camera: {
+        device: "iPhone main camera, handheld, at a natural human height",
+        framing: mk("close-up at desk height, slightly from above, the mug and the hand in the lower-center of the frame"),
+        focus: "natural phone depth of field, no artificial heavy bokeh",
+        quality: "1080x1920 vertical video frame, slight phone sensor noise, mild compression, true-to-life colors"
+      },
+      lighting: {
+        key: mk("soft daylight from a window in front of the desk"),
+        mood: "natural and realistic, low contrast, accurate colors, no dramatic lighting"
+      },
+      realism_rules: [
+        "must look like an ordinary frame from a phone video, not AI-generated and not a stock photo",
+        "small real-world imperfections: light dust, slight wear, small scratches, uneven surfaces, a few things slightly out of place",
+        "nothing too clean, too glossy or perfectly symmetrical",
+        "true-to-life materials, textures and reflections",
+        "if hands or skin appear: real skin texture with pores and fine lines, correct anatomy, five fingers"
+      ],
+      negative: [
+        "text, captions, subtitles, logos, brand names, watermarks, UI elements, readable signs or screens",
+        "CGI, 3D render, illustration, overly glossy or plastic surfaces, futuristic or sci-fi look",
+        "stock photo look, advertising look, studio lighting, cinematic color grading, HDR, oversaturated colors, heavy bokeh",
+        "perfect symmetry, empty sterile spaces, everything brand new",
+        "deformed hands, extra fingers, warped objects",
+        "recognizable faces, a likeness of any real person"
+      ]
+    };
+  }
+
+  /* ---------- render ---------- */
+  var builders = { p1:p1, p2:p2, p3:p3 };
+  function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  function render(id){
+    var txt = JSON.stringify(builders[id](), null, 2);
+    var html = esc(txt).split(M).join('<mark contenteditable="plaintext-only" spellcheck="false">').split(E).join("</mark>");
+    document.getElementById(id).innerHTML = html;
+  }
+  function renderAll(){ render("p1"); render("p2"); render("p3"); }
+  renderAll();
+
+  // al salir de un campo: sin comillas dobles, saltos de l\u00ednea ni barras que rompan el JSON
+  document.addEventListener("focusout", function(e){
+    var t = e.target;
+    if(t && t.tagName === "MARK"){
+      var c = t.textContent.replace(/"/g,"'").replace(/\\/g,"").replace(/\s*\n\s*/g," ");
+      if(c !== t.textContent) t.textContent = c;
+    }
+  });
+
+  document.querySelectorAll(".tabs button").forEach(function(b){
+    b.addEventListener("click", function(){
+      g = b.dataset.g;
+      document.querySelectorAll(".tabs button").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      render("p1"); render("p2");
+    });
+  });
+
+  /* ---------- copiar ---------- */
+  var toast = document.getElementById("toast"), tt;
+  function say(m){ toast.textContent = m; toast.classList.add("on"); clearTimeout(tt); tt = setTimeout(function(){ toast.classList.remove("on"); }, 2600); }
+  function track(name, data){ try{ fbq("trackCustom", name, data || {}); }catch(e){} }
+  function fallbackCopy(text){
+    var ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select(); var ok = false; try{ ok = document.execCommand("copy"); }catch(e){} ta.remove(); return ok;
+  }
+  document.querySelectorAll(".copy").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var id = btn.dataset.copy, text = document.getElementById(id).textContent;
+      try{ JSON.parse(text); }catch(e){ say("Revisa los campos verdes: algo rompi\u00f3 el formato"); return; }
+      var done = function(){ btn.textContent = "Copiado"; btn.classList.add("ok"); say("Prompt copiado"); track("KitCopiarPrompt", { prompt:id });
+        setTimeout(function(){ btn.textContent = "Copiar"; btn.classList.remove("ok"); }, 2200); };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done, function(){ if(fallbackCopy(text)) done(); else say("No se pudo copiar. Mant\u00e9n pulsado y selecciona el texto"); });
+      } else if(fallbackCopy(text)) done(); else say("No se pudo copiar. Mant\u00e9n pulsado y selecciona el texto");
+    });
+  });
+
+  document.getElementById("cta-sistema").addEventListener("click", function(){ track("KitClicSistema"); });
+  document.getElementById("cta-wa").addEventListener("click", function(){ track("KitClicWhatsApp"); });
+})();
+</script>
+</body>
+</html>
