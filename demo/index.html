@@ -62,6 +62,13 @@ fbq('track', 'PageView');
   .vid:hover .ctl,.vid.toque .ctl,.vid.pausa .ctl{opacity:1}
   .ctl button{width:40px;height:40px;border-radius:10px;border:0;background:rgba(2,6,4,.7);color:var(--white);display:flex;align-items:center;justify-content:center;cursor:pointer}
   .ctl svg{width:20px;height:20px}
+  .ctl #vel{width:auto;min-width:56px;padding:0 10px;font:700 14px/1 var(--display);font-variant-numeric:tabular-nums}
+  .vid.menu .ctl{opacity:1}
+  .vels{position:absolute;right:10px;bottom:62px;display:flex;gap:2px;padding:4px;border-radius:12px;background:rgba(2,6,4,.88);border:1px solid var(--line);max-width:calc(100% - 20px)}
+  .vels[hidden]{display:none}
+  .vels button{min-width:44px;height:36px;padding:0 6px;border:0;border-radius:8px;background:none;color:var(--white);font:600 13px/1 var(--display);font-variant-numeric:tabular-nums;cursor:pointer}
+  .vels button:hover{background:rgba(248,248,248,.12)}
+  .vels button[aria-checked="true"]{background:var(--neon);color:var(--bg)}
   .vid .ph{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:var(--meta);font-size:13px;pointer-events:none}
   .vid.vacio .ph{display:flex}
 
@@ -86,7 +93,9 @@ fbq('track', 'PageView');
     <video id="v" playsinline preload="metadata" poster="poster.jpg" disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback"></video>
     <div class="bar" id="barra" role="slider" aria-label="Línea de tiempo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="bar"></i></div>
     <span class="tm" id="tm">0:00 / 0:00</span>
+    <div class="vels" id="vels" role="menu" aria-label="Velocidad de reproducción" hidden></div>
     <div class="ctl">
+      <button type="button" id="vel" aria-haspopup="menu" aria-expanded="false">1.25×</button>
       <button type="button" id="snd" aria-label="Silenciar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path id="sndw" d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg></button>
       <button type="button" id="fs" aria-label="Pantalla completa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
     </div>
@@ -143,6 +152,7 @@ fbq('track', 'PageView');
   var bar = document.getElementById("bar"), snd = document.getElementById("snd"), sndw = document.getElementById("sndw"), fs = document.getElementById("fs");
   var leer = function(k){ try { return parseFloat(localStorage.getItem(k)) || 0; } catch(e){ return 0; } };
   var guardar = function(k, x){ try { localStorage.setItem(k, String(Math.round(x * 10) / 10)); } catch(e){} };
+  var guardarExacto = function(k, x){ try { localStorage.setItem(k, String(x)); } catch(e){} };
   var pos = leer(K_POS), max = Math.max(leer(K_MAX), pos), arrancado = false, ultimoGuardado = 0;
 
   if (vid.canPlayType("application/vnd.apple.mpegurl")) vid.src = SRC;
@@ -176,7 +186,29 @@ fbq('track', 'PageView');
   vid.addEventListener("ended", function(){ guardar(K_POS, 0); ov.hidden = false; ovt.textContent = "Ver de nuevo"; });
   box.addEventListener("touchstart", function(){ box.classList.add("toque"); clearTimeout(box._t); box._t = setTimeout(function(){ box.classList.remove("toque"); }, 2500); }, {passive: true});
 
-  vid.addEventListener("ratechange", function(){ if (vid.playbackRate !== 1) vid.playbackRate = 1; });
+  // velocidad: empieza en 1.25× y la persona puede cambiarla (se recuerda en este navegador)
+  var VELS = [0.75, 1, 1.25, 1.5, 1.75, 2], K_VEL = "aa_vsl_vel";
+  var vel = VELS.indexOf(leer(K_VEL)) >= 0 ? leer(K_VEL) : 1.25;
+  var bVel = document.getElementById("vel"), mVel = document.getElementById("vels");
+  function aplicarVel(){
+    vid.defaultPlaybackRate = vel; if (vid.playbackRate !== vel) vid.playbackRate = vel;
+    bVel.textContent = vel + "×"; bVel.setAttribute("aria-label", "Velocidad " + vel + "×");
+    Array.prototype.forEach.call(mVel.children, function(b){ b.setAttribute("aria-checked", String(+b.getAttribute("data-v") === vel)); });
+  }
+  function menuVel(abrir){ mVel.hidden = !abrir; box.classList.toggle("menu", abrir); bVel.setAttribute("aria-expanded", String(abrir)); }
+  VELS.forEach(function(x){
+    var b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "menuitemradio"); b.setAttribute("data-v", x); b.textContent = x + "×";
+    b.addEventListener("click", function(e){
+      e.stopPropagation(); vel = x; guardarExacto(K_VEL, x); aplicarVel(); menuVel(false);
+      if (window.clarity) clarity("set", "vsl_velocidad", String(x));
+    });
+    mVel.appendChild(b);
+  });
+  bVel.addEventListener("click", function(e){ e.stopPropagation(); menuVel(mVel.hidden); });
+  document.addEventListener("click", function(e){ if (!mVel.contains(e.target)) menuVel(false); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") menuVel(false); });
+  ["loadedmetadata", "play", "ratechange"].forEach(function(n){ vid.addEventListener(n, aplicarVel); });
+  aplicarVel();
 
   // línea de tiempo real (lineal): se ve el avance y se puede adelantar y atrasar, con clic o arrastrando
   var barra = document.getElementById("barra"), tm = document.getElementById("tm");
