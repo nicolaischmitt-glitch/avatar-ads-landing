@@ -253,7 +253,7 @@ fbq('track', 'PageView');
     if (src) localStorage.setItem("aa_fuente", src); else src = localStorage.getItem("aa_fuente") || "";
     var v = (q.get("v") || "").toUpperCase();
     if (v !== "A" && v !== "B") v = localStorage.getItem("aa_var_titulo") || "";
-    fetch("https://n8n-visasidv.onrender.com/webhook/avatar-ads-registro", { method: "POST", mode: "no-cors", keepalive: true,
+    fetch("https://script.google.com/macros/s/AKfycbyyWkecMVjkE99snI31hwPIAaSh3CgAQURdURRGEe7eZ66K32cLfKahH5UoeAsekV7x/exec", { method: "POST", mode: "no-cors", keepalive: true,
       body: new URLSearchParams({ paso: "visita", pagina: location.pathname, fuente: src, variante: v, visitante: id }) });
   } catch (e) {}
 })();
