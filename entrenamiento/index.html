@@ -71,23 +71,16 @@ fbq('track', 'PageView');
   .rubro small{font-size:10px;font-weight:600;vertical-align:2px;margin-left:1px;opacity:.85}
   .slot{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2)}
   .slot video{width:100%;height:100%;object-fit:cover;display:block}
-  .fin{text-align:center;padding:0 20px 64px}
-  .btn2{display:inline-flex;align-items:center;gap:10px;font-family:var(--body);font-weight:500;font-size:15px;letter-spacing:.01em;color:var(--white);padding:12px 22px;border:1px solid rgba(197,247,64,.55);border-radius:999px;transition:background .2s,border-color .2s}
-  .btn2:hover{background:rgba(197,247,64,.08);border-color:var(--neon)}
-  .btn2 svg{width:16px;height:16px;color:var(--neon);transition:transform .2s}
-  .btn2:hover svg{transform:translateX(3px)}
-  .btn2:focus-visible{outline:2px solid var(--white);outline-offset:3px}
+  .fin{text-align:center;padding:8px 16px 64px;scroll-margin-top:12px;outline:none}
   .snd{position:absolute;right:10px;bottom:10px;width:40px;height:40px;border-radius:50%;background:rgba(2,6,4,.7);border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
   .snd::before{content:"";width:20px;height:20px;background:var(--white);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat;
     --ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9v6h4l5 4V5L7 9zM16.5 12a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z'/%3E%3C/svg%3E")}
   .snd.on{background:var(--neon)}.snd.on::before{background:var(--bg)}
   .snd:focus-visible{outline:2px solid var(--white);outline-offset:2px}
-  /* pop-up */
-  dialog{margin:auto;width:calc(100% - 32px);max-width:440px;background:var(--bg-2);color:var(--text-2);border:1px solid var(--line);border-radius:18px;padding:26px 22px 22px;box-shadow:0 30px 80px -20px #000}
-  dialog::backdrop{background:rgba(0,0,0,.75);backdrop-filter:blur(3px)}
-  dialog h2{font-family:var(--display);font-stretch:110%;font-weight:800;color:var(--white);font-size:24px;line-height:1.1;letter-spacing:-.02em;margin-bottom:6px}
-  dialog p.s{font-size:14px;color:var(--meta);margin-bottom:18px}
-  .x{position:absolute;top:10px;right:12px;width:36px;height:36px;font-size:24px;color:var(--meta);line-height:1}
+  /* registro */
+  .reg{max-width:440px;margin:0 auto;background:var(--bg-2);border:1px solid var(--line);border-radius:18px;padding:26px 22px 22px;box-shadow:0 30px 80px -20px #000}
+  .reg h2{font-family:var(--display);font-stretch:110%;font-weight:800;color:var(--white);font-size:24px;line-height:1.1;letter-spacing:-.02em;margin-bottom:6px}
+  .reg p.s{font-size:14px;color:var(--meta);margin-bottom:18px}
   label{display:block;text-align:left;font-size:13px;color:var(--meta);margin:0 0 5px}
   input{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;color:var(--white);font:inherit;font-size:16px;padding:14px;margin-bottom:14px}
   input:focus{outline:2px solid var(--neon);outline-offset:1px}
@@ -144,43 +137,39 @@ fbq('track', 'PageView');
   <div class="item"><span class="rubro">Clínica dental <small>B</small></span><div class="slot"><video src="../videos/ejemplo-dental.mp4" poster="../videos/ejemplo-dental.jpg" playsinline muted loop preload="none" aria-label="Anuncio de una clínica dental hecho con IA"></video><button type="button" class="snd" aria-label="Activar sonido"></button></div></div>
   <div class="item"><span class="rubro">Clase de inglés</span><div class="slot"><video src="../videos/ejemplo-ingles.mp4" poster="../videos/ejemplo-ingles.jpg" playsinline muted loop preload="none" aria-label="Anuncio de una clase de inglés hecho con IA"></video><button type="button" class="snd" aria-label="Activar sonido"></button></div></div>
 </div>
-<div class="fin">
-  <button type="button" class="btn2 abrir">Quiero ver el entrenamiento gratis
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-  </button>
-</div>
-
-<dialog id="pop">
-  <button type="button" class="x" id="cerrar" aria-label="Cerrar">×</button>
-  <h2>¿A dónde te enviamos el entrenamiento?</h2>
-  <p class="s">Déjanos tus datos y accedes al instante.</p>
-  <!-- Kit: marketing/embudos/landing/recursos/kit/. Se envía a mano por WhatsApp -->
-  <p class="kit" id="kit"><b>+ Kit gratis por WhatsApp</b>Nuestro sistema resumido y los prompts exactos que usamos para crear videos hiperrealistas.</p>
-  <form id="form" novalidate>
-    <label for="nombre">Nombre</label>
-    <input id="nombre" name="nombre" type="text" autocomplete="given-name" required>
-    <label for="correo">Correo</label>
-    <input id="correo" name="correo" type="email" autocomplete="email" inputmode="email" required>
-    <label for="wa">WhatsApp</label>
-    <div class="tel">
-      <select id="pais" aria-label="País"></select>
-      <input id="wa" name="whatsapp" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="99 123 4567" aria-describedby="nota-wa" required>
+<!-- Registro: última sección de la página. Todos los botones .abrir bajan hasta aquí -->
+<section class="fin" id="registro" tabindex="-1">
+  <div class="reg" id="reg">
+    <h2>¿A dónde te enviamos el entrenamiento?</h2>
+    <p class="s">Déjanos tus datos y accedes al instante.</p>
+    <!-- Kit: marketing/embudos/landing/recursos/kit/. Se envía a mano por WhatsApp -->
+    <p class="kit" id="kit"><b>+ Kit gratis por WhatsApp</b>Nuestro sistema resumido y los prompts exactos que usamos para crear videos hiperrealistas.</p>
+    <form id="form" novalidate>
+      <label for="nombre">Nombre</label>
+      <input id="nombre" name="nombre" type="text" autocomplete="given-name" required>
+      <label for="correo">Correo</label>
+      <input id="correo" name="correo" type="email" autocomplete="email" inputmode="email" required>
+      <label for="wa">WhatsApp</label>
+      <div class="tel">
+        <select id="pais" aria-label="País"></select>
+        <input id="wa" name="whatsapp" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="99 123 4567" aria-describedby="nota-wa" required>
+      </div>
+      <p class="nota" id="nota-wa">Revisa que esté correcto: a este número te enviamos el kit.</p>
+      <input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="err" id="err" role="alert"></div>
+      <button type="submit" class="btn" id="enviar">Acceder ahora</button>
+      <p class="priv">Usamos tus datos solo para enviarte el entrenamiento y el kit. Tu correo está a salvo y no recibirás spam.</p>
+    </form>
+    <!-- Paso 2: preguntas de un toque (el lead ya quedó guardado en el paso 1) -->
+    <div id="paso2" hidden>
+      <p class="ultimo">Último paso · solo toma 10 segundos</p>
+      <div class="prog"><i id="prog"></i></div>
+      <h2 id="preg"></h2>
+      <div id="opts" class="opts"></div>
+      <button type="button" class="saltar" id="saltar">Saltar y ver el entrenamiento</button>
     </div>
-    <p class="nota" id="nota-wa">Revisa que esté correcto: a este número te enviamos el kit.</p>
-    <input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <div class="err" id="err" role="alert"></div>
-    <button type="submit" class="btn" id="enviar">Acceder ahora</button>
-    <p class="priv">Usamos tus datos solo para enviarte el entrenamiento y el kit. Tu correo está a salvo y no recibirás spam.</p>
-  </form>
-  <!-- Paso 2: preguntas de un toque (el lead ya quedó guardado en el paso 1) -->
-  <div id="paso2" hidden>
-    <p class="ultimo">Último paso · solo toma 10 segundos</p>
-    <div class="prog"><i id="prog"></i></div>
-    <h2 id="preg"></h2>
-    <div id="opts" class="opts"></div>
-    <button type="button" class="saltar" id="saltar">Saltar y ver el entrenamiento</button>
   </div>
-</dialog>
+</section>
 
 <script>
 (function(){
@@ -228,15 +217,22 @@ fbq('track', 'PageView');
     if (window.fbq) fbq("trackCustom", "CarruselSonido");
   }); });
 
-  // ====== Pop-up ======
-  var pop = document.getElementById("pop"), form = document.getElementById("form"), err = document.getElementById("err"), btn = document.getElementById("enviar");
-  document.querySelectorAll(".abrir").forEach(function(b){ b.addEventListener("click", function(){
-    pop.showModal();
+  // ====== Registro (última sección) ======
+  var seccion = document.getElementById("registro"), form = document.getElementById("form"), err = document.getElementById("err"), btn = document.getElementById("enviar");
+  // AbrirRegistro: al tocar un botón que baja al formulario, o (si bajó deslizando) al empezar a llenarlo
+  var intento = false;
+  function marcarRegistro(){
+    intento = true;
     if (window.fbq) fbq("trackCustom", "AbrirRegistro", {variante: v});
     if (window.clarity) clarity("event", "abrir_registro_" + v);
-  }); });
-  document.getElementById("cerrar").addEventListener("click", function(){ pop.close(); });
-  pop.addEventListener("click", function(e){ if (e.target === pop && document.getElementById("paso2").hidden) pop.close(); });
+  }
+  function irAlRegistro(){
+    var suave = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    seccion.focus({preventScroll: true});
+    seccion.scrollIntoView({behavior: suave ? "smooth" : "auto", block: "start"});
+  }
+  document.querySelectorAll(".abrir").forEach(function(b){ b.addEventListener("click", function(){ marcarRegistro(); irAlRegistro(); }); });
+  form.addEventListener("focusin", function(){ if (!intento) marcarRegistro(); });
 
   // ====== Paso 2: preguntas ======
   var PREGUNTAS = [
@@ -247,9 +243,10 @@ fbq('track', 'PageView');
   var correoLead = "", nombreLead = "", waLead = "", resp = {}, pi = 0, enviado = false;
   var p2 = document.getElementById("paso2");
   function pasoPreguntas(){
-    form.hidden = true; document.querySelector("#pop > h2").hidden = true; document.querySelector("#pop > p.s").hidden = true; document.getElementById("kit").hidden = true;
-    document.getElementById("cerrar").hidden = true; p2.hidden = false;      // sin cerrar: solo "Saltar"
+    form.hidden = true; document.querySelector("#reg > h2").hidden = true; document.querySelector("#reg > p.s").hidden = true; document.getElementById("kit").hidden = true;
+    p2.hidden = false;
     pi = 0; pintar();
+    irAlRegistro();   // las preguntas quedan a la vista (el formulario es más alto)
   }
   function pintar(){
     var p = PREGUNTAS[pi]; document.getElementById("preg").textContent = p.t;
@@ -272,7 +269,6 @@ fbq('track', 'PageView');
     Promise.race([ fetch(ENDPOINT, {method: "POST", mode: "no-cors", body: cuerpo, keepalive: true}), new Promise(function(r){ setTimeout(r, 2500); }) ]).then(ir2, ir2);
   }
   document.getElementById("saltar").addEventListener("click", terminar);
-  pop.addEventListener("cancel", function(e){ if (!p2.hidden) e.preventDefault(); });   // Esc no cierra durante las preguntas
 
   // ====== Envío ======
   form.addEventListener("submit", function(e){
