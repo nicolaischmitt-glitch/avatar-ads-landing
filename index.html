@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Avatar Ads 1.0</title>
-<meta name="description" content="El sistema para crear anuncios con IA que escalan tus ventas. 13 veces más económicos que otras herramientas, sin conocimientos técnicos y listos en minutos.">
+<title>Avatar Ads · Programa de Facebook Ads con IA</title>
+<meta name="description" content="Aprende a usar la inteligencia artificial para conseguir más clientes y ventas con Facebook Ads. Programa con módulos, sistemas de IA y soporte.">
 <script>document.documentElement.classList.add("js")</script>
 <!-- Meta Pixel (el mismo pixel está configurado en Hotmart con la API de conversiones) -->
 <script>
@@ -105,6 +105,7 @@ fbq('track', 'PageView');
     font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--white);
     background:rgba(2,6,4,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(197,247,64,.35);border-radius:999px;padding:9px 14px;transition:background .15s, color .15s}
   .snd:hover{background:var(--neon);color:var(--bg)}
+  .snd svg{flex:none}
   .snd .on{display:none}
   .snd[aria-pressed="true"] .on{display:block}
   .snd[aria-pressed="true"] .off{display:none}
@@ -134,38 +135,6 @@ fbq('track', 'PageView');
   .rail figcaption .muted{color:var(--meta)}
   .rail-hint{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-top:6px;color:var(--meta)}
 
-  /* ===== Video vs. anuncio + máquina de anuncios ===== */
-  .vs{display:grid;gap:12px;margin-top:26px}
-  .vs article{border:1px solid var(--line-soft);background:var(--bg-2);border-radius:18px;padding:20px}
-  .vs article.win{border-color:rgba(197,247,64,.5);background:linear-gradient(160deg,rgba(197,247,64,.09),rgba(48,94,74,.14) 70%,var(--bg-2));box-shadow:0 24px 60px -36px rgba(197,247,64,.45)}
-  .vs-tag{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--meta)}
-  .vs .win .vs-tag{color:var(--neon)}
-  .vs ul{list-style:none;display:grid;gap:10px;margin-top:14px}
-  .vs article:not(.win) li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;color:var(--meta)}
-  .vs article:not(.win) li::before{content:"";flex:none;margin-top:3px;width:18px;height:18px;border-radius:5px;border:1px solid var(--line);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239F9587' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E") center/10px no-repeat}
-  .machine{margin-top:22px;border:1px solid var(--line);border-radius:20px;padding:20px 18px;background:radial-gradient(90% 70% at 80% 0%,rgba(48,94,74,.35),transparent 70%),var(--bg-2)}
-  .machine-title{font-family:var(--display);font-stretch:108%;font-weight:700;font-size:19px;color:var(--white)}
-  .mflow{list-style:none;position:relative;display:grid;gap:20px;margin-top:20px}
-  .mflow::before,.mflow::after{content:"";position:absolute;left:21px;top:22px;bottom:22px;width:2px;background:var(--line)}
-  .mflow::after{background:linear-gradient(var(--neon),rgba(197,247,64,.55));box-shadow:0 0 8px rgba(197,247,64,.6);transform:scaleY(0);transform-origin:top;transition:transform 1.4s ease}
-  .machine.in .mflow::after{transform:none}
-  .mflow li{position:relative;display:flex;gap:14px;align-items:flex-start}
-  .mnode{flex:none;position:relative;z-index:1;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line);color:var(--meta);transition:border-color .4s, color .4s, box-shadow .4s, background .4s;transition-delay:calc(var(--i) * .28s)}
-  .machine.in .mnode{border-color:rgba(197,247,64,.7);color:var(--neon);box-shadow:0 0 0 4px rgba(197,247,64,.08),0 0 18px rgba(197,247,64,.25)}
-  .machine.in .last .mnode{background:var(--neon);color:var(--bg)}
-  .mnum{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--neon)}
-  .mflow b{display:block;font-family:var(--display);font-stretch:106%;font-weight:700;font-size:17px;line-height:1.2;color:var(--white);margin:2px 0 3px}
-  .mflow small{display:block;font-size:14px;line-height:1.4;color:var(--text-2)}
-  .js .mflow li > div{opacity:0;transform:translateY(6px);transition:opacity .4s ease, transform .4s ease;transition-delay:calc(var(--i) * .28s)}
-  .machine.in .mflow li > div{opacity:1;transform:none}
-  .mpulse{position:absolute;z-index:2;left:17px;top:22px;width:10px;height:10px;border-radius:50%;background:var(--neon);box-shadow:0 0 12px var(--neon);opacity:0}
-  .machine.in .mpulse{animation:mrun 3s linear 1.6s infinite}
-  @keyframes mrun{0%{top:22px;opacity:0}10%,85%{opacity:1}100%{top:calc(100% - 32px);opacity:0}}
-  .mloop{margin-top:20px;display:flex;align-items:center;gap:12px;border:1px dashed rgba(197,247,64,.5);border-radius:14px;padding:12px 14px;font-size:14px;color:var(--text-2);background:rgba(197,247,64,.05)}
-  .mloop svg{flex:none;color:var(--neon)}
-  .machine.in .mloop svg{animation:mspin 6s linear infinite}
-  @keyframes mspin{to{transform:rotate(360deg)}}
-
   /* ===== Para quién ===== */
   .who{display:grid;gap:12px;margin-top:22px}
   .who article{border:1px solid var(--line-soft);background:var(--bg-2);border-radius:18px;padding:20px}
@@ -189,36 +158,12 @@ fbq('track', 'PageView');
   .stack-list li > div > span{font-size:14.5px;color:var(--text-2);display:block}
   .stack-list > li.main b{font-size:19px;color:var(--neon)}
   .stack-list .ok{flex:none;margin-top:2px;width:22px;height:22px;border-radius:50%;border:1px solid rgba(197,247,64,.5);background:var(--neon-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C5F740' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
-  .stack-sep{display:flex;align-items:center;gap:12px;padding:6px 18px 0;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--neon)}
-  .stack-sep::before,.stack-sep::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(197,247,64,.5),transparent)}
-  .stack-list.future > li, .stack-list.future > li:last-child{border:1px dashed var(--line);background:rgba(48,94,74,.12)}
-  .stack-list.future .tag{background:transparent;color:var(--neon);border:1px solid rgba(197,247,64,.55)}
-  .stack-list .tag{flex:none;margin-top:1px;font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;background:var(--neon);color:var(--bg);padding:4px 7px;border-radius:6px}
   .stack-total{border-top:1px solid var(--line);padding:22px 18px 24px;background:radial-gradient(90% 60% at 50% 0%, rgba(48,94,74,.35), transparent 70%),var(--bg)}
 
   /* ===== Precio ===== */
   .price{font-family:var(--display);font-stretch:112%;font-weight:800;font-size:72px;color:var(--white);letter-spacing:-.04em;line-height:1}
   .price small{font-family:var(--body);font-size:16px;letter-spacing:0;font-weight:500;color:var(--meta);margin-left:8px}
   .stack-total .btn{margin-top:18px}
-
-  /* ===== Variaciones y estáticos ===== */
-  .pair-name{margin-top:28px;font-family:var(--display);font-stretch:108%;font-weight:700;font-size:18px;color:var(--white)}
-  .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-  .pair figcaption{margin-top:8px;font-size:13px;color:var(--meta)}
-  .pair .snd{padding:8px 10px}
-  .pair .snd .txt{display:none}
-  .same{margin-top:28px;padding:20px 18px;border:1px solid var(--line);border-radius:14px;background:var(--bg-2)}
-  .same h3{font-family:var(--display);font-stretch:108%;font-weight:700;font-size:21px;line-height:1.15;color:var(--white);}
-  .same h3 .b{color:var(--neon)}
-  .same .checks{margin-top:14px}
-  .same b{color:var(--white);font-weight:600}
-  .from-video{width:150px;margin:26px auto 0;text-align:center}
-  .from-video img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
-  .from-video figcaption{margin-top:8px;font-size:13px;color:var(--meta)}
-  .from-arrow{display:block;margin:10px auto 0;color:var(--neon)}
-  .rail.stills{margin-top:10px}
-  .stills .zoom{display:block;cursor:zoom-in}
-  .stills img{display:block;width:100%;height:auto;border-radius:12px}
 
   /* ===== WhatsApp: hablar con el creador ===== */
   .wa-line{margin-top:16px;text-align:center;font-size:14px;color:var(--text-2)}
@@ -230,119 +175,170 @@ fbq('track', 'PageView');
   .btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:420px;padding:16px 20px;border-radius:14px;border:1.5px solid var(--neon);color:var(--neon);font-weight:700;font-size:16px;background:transparent;text-decoration:none}
   .btn-ghost:hover{background:rgba(197,247,64,.08)}
 
-  /* ===== Resultados (carrusel de prueba) ===== */
-  .proof-media{position:relative;display:block;width:100%;aspect-ratio:9/16;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#0d1310;padding:0}
-  .proof-media video,.proof-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0d1310}
-  .proof-media video{object-fit:cover}
-  .proof-media.zoom{cursor:zoom-in}
-  .proof-media.stat{display:flex;flex-direction:column;justify-content:center;gap:18px;padding:18px 14px;background:radial-gradient(90% 60% at 50% 20%,rgba(48,94,74,.45),transparent 70%),#0d1310}
-  .stat-nums{display:grid;gap:14px;text-align:left}
-  .stat-nums > span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--meta)}
-  .stat-nums b{display:block;font-family:var(--display);font-stretch:112%;font-weight:800;font-size:44px;line-height:1;letter-spacing:-.03em;color:var(--neon);text-shadow:0 0 24px rgba(197,247,64,.4);text-transform:none}
-  .stat-shot{display:block;border-radius:10px;overflow:hidden;background:#fff}
-  .proof-media.stat .stat-shot img{position:static;display:block;width:100%;height:auto;background:#fff}
-  .proof-media.zoom::after{content:"";position:absolute;right:10px;bottom:10px;width:30px;height:30px;border-radius:50%;background:rgba(2,6,4,.7) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C5F740' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6'/%3E%3Cpath d='M20 20l-4.5-4.5M11 8v6M8 11h6'/%3E%3C/svg%3E") center/16px no-repeat;border:1px solid rgba(197,247,64,.4)}
-  .pill{position:absolute;top:10px;left:10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;background:var(--neon);color:var(--bg);padding:3px 7px;border-radius:6px}
-  .fine-print{margin-top:14px;font-size:12px;line-height:1.45;color:var(--meta)}
+  /* ===== Carrusel de anuncios (el mismo de entrenamiento/) ===== */
+  .car{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:4px max(20px,calc((100vw - 1016px)/2)) 28px;scroll-padding:0 max(20px,calc((100vw - 1016px)/2));scrollbar-width:none}
+  .car::-webkit-scrollbar{display:none}
+  .item{flex:0 0 min(62vw,260px);scroll-snap-align:start;text-align:center}
+  .rubro{display:inline-block;margin-bottom:10px;padding:5px 14px;border:1px solid rgba(197,247,64,.45);border-radius:999px;background:rgba(197,247,64,.07);font-size:14px;font-weight:500;line-height:1.4;color:var(--white);white-space:nowrap}
+  .rubro small{font-size:10px;font-weight:600;vertical-align:2px;margin-left:1px;opacity:.85}
+  .slot{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2)}
+  .slot video{width:100%;height:100%;object-fit:cover;display:block}
+  .car{margin-top:26px}
+  .car .snd{left:auto;top:auto;right:10px;bottom:10px;transform:none;width:40px;height:40px;padding:0;justify-content:center;background:rgba(2,6,4,.7);border:1px solid var(--line)}
+  .car .snd::before{content:"";width:20px;height:20px;background:var(--white);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat;--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9v6h4l5 4V5L7 9zM16.5 12a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z'/%3E%3C/svg%3E")}
+  .car .snd[aria-pressed="true"]{background:var(--neon)}
+  .car .snd[aria-pressed="true"]::before{background:var(--bg)}
 
-  /* ===== Costo por anuncio: Avatar Ads vs. otras herramientas ===== */
+  /* ===== Videos de YouTube ===== */
+  .yt-t{margin-top:44px;font-size:22px;line-height:1.15}
+  .rail.yts{margin-top:16px}
+  .rail.yts > figure{flex:0 0 84%;max-width:420px}
+  .yt{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000}
+  .yt img,.yt iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+  .yt .play{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:var(--neon);box-shadow:0 10px 30px -8px rgba(0,0,0,.7)}
+  .yt .play::after{content:"";position:absolute;left:23px;top:18px;border-left:18px solid var(--bg);border-top:12px solid transparent;border-bottom:12px solid transparent}
+  .yt:focus-visible{outline:2px solid var(--white);outline-offset:3px}
+
+  /* ===== Acabado premium: tarjeta con borde de luz ===== */
   .hl{color:var(--neon)}
-  .spend{display:grid;gap:12px;margin-top:24px}
-  .sp-card{border:1px solid var(--line);border-radius:18px;background:var(--bg);padding:16px}
-  .sp-card.win{border-color:rgba(197,247,64,.55);background:linear-gradient(160deg,rgba(197,247,64,.12),var(--bg) 65%);box-shadow:0 20px 50px -30px rgba(197,247,64,.6)}
-  .sp-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
-  .sp-name{font-family:var(--display);font-stretch:106%;font-weight:700;font-size:16px;color:var(--white)}
-  .sp-cost{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--meta)}
-  .sp-num{display:flex;align-items:baseline;gap:8px;margin:6px 0 12px}
-  .sp-num b{font-family:var(--display);font-stretch:112%;font-weight:800;font-size:44px;line-height:1;letter-spacing:-.03em;color:var(--white)}
-  .sp-card.win .sp-num b{color:var(--neon);text-shadow:0 0 24px rgba(197,247,64,.45)}
-  .sp-num span{font-size:14px;color:var(--meta)}
-  .sp-note{margin:-6px 0 12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--meta)}
-  .tiles{display:grid;grid-template-columns:repeat(14,1fr);gap:4px}
-  .tiles i,.sp-legend i{display:block;aspect-ratio:9/16;border-radius:3px;background:#5d6b63;position:relative}
-  .sp-card.win .tiles i{background:var(--neon)}
-  .tiles i.maybe,.sp-legend i.maybe{background:transparent;border:1px dashed #5d6b63}
-  .tiles i::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-35%,-50%);border-left:4px solid rgba(2,6,4,.75);border-top:3px solid transparent;border-bottom:3px solid transparent}
-  .tiles i.maybe::after{display:none}
-  .js .tiles i{opacity:0;transform:scale(.4)}
-  .spend.in .tiles i{opacity:1;transform:none;transition:opacity .3s ease, transform .3s cubic-bezier(.3,1.6,.5,1);transition-delay:calc(var(--i) * 18ms)}
-  .sp-tools{list-style:none;margin-top:14px;border-top:1px solid var(--line-soft);padding-top:10px;display:grid;gap:6px}
-  .sp-tools li{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;color:var(--meta)}
-  .sp-tools b{font-family:var(--mono);font-weight:500;color:var(--text-2)}
-  .sp-legend{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin-top:12px;font-size:12.5px;color:var(--text-2)}
-  .sp-legend i{width:9px;display:inline-block;vertical-align:middle;background:var(--neon)}
+  .fine-print{margin-top:14px;font-size:12px;line-height:1.45;color:var(--meta)}
+  .card{position:relative;border-radius:22px;background:linear-gradient(180deg,#0e1711,#070c09);box-shadow:inset 0 1px 0 rgba(248,248,248,.06),0 30px 60px -40px #000;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+  .card::before{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(160deg,rgba(197,247,64,.5),rgba(48,94,74,.55) 32%,rgba(48,94,74,.22) 70%,rgba(197,247,64,.2));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+  @media (hover:hover){.card:hover{transform:translateY(-4px);box-shadow:inset 0 1px 0 rgba(248,248,248,.08),0 40px 80px -40px rgba(197,247,64,.35)}}
+  .js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d,0) * 90ms)}
+  .js .rv.in{opacity:1;transform:none}
+  .ico{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;color:var(--bg);background:linear-gradient(160deg,#dcff72,var(--neon) 60%,#9ccc22);box-shadow:0 8px 22px -8px rgba(197,247,64,.7),inset 0 1px 0 rgba(255,255,255,.6)}
+  .head-c{max-width:760px}
 
-  /* ===== Carrera de costo ===== */
-  .race{margin-top:24px;border:1px solid var(--line);border-radius:20px;background:radial-gradient(90% 70% at 0% 0%,rgba(48,94,74,.3),transparent 70%),var(--bg-2);padding:18px 16px}
-  .race-head{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--meta);margin-bottom:14px}
-  .race-row + .race-row{margin-top:16px}
-  .race-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:7px}
-  .race-name{font-family:var(--display);font-stretch:106%;font-weight:700;font-size:15px;color:var(--white)}
-  .race-name small{font-family:var(--body);font-weight:400;font-size:12.5px;color:var(--meta)}
-  .race-num{font-family:var(--display);font-stretch:112%;font-weight:800;font-size:26px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--text-2)}
-  .race-row.us .race-num{color:var(--neon);text-shadow:0 0 18px rgba(197,247,64,.45)}
-  .race-track{height:16px;border-radius:6px;background:rgba(93,107,99,.18);overflow:hidden}
-  .race-track i{display:block;height:100%;width:var(--w);border-radius:6px;background:#5d6b63}
-  .race-row.us .race-track i{background:var(--neon);box-shadow:0 0 14px rgba(197,247,64,.6)}
-  .js .race-track i{width:0}
-  .race.in .race-track i{width:var(--w);transition:width var(--t) linear .2s}
-  .race-result{margin-top:16px;font-size:15px;color:var(--text-2)}
-  .race-result b{font-family:var(--display);font-stretch:112%;font-weight:800;font-size:22px;color:var(--neon);margin-right:4px}
-  .race .sp-note{margin:8px 0 0}
-  .race .sp-tools{margin-top:12px}
-  .race-val{white-space:nowrap}
-  .race-val small{font-size:12.5px;color:var(--meta)}
-  .race-logos{list-style:none;display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:10px}
-  .race-logos li{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--text-2)}
-  .race-logos img{display:block;width:24px;height:24px;border-radius:6px;background:#fff}
+  /* ===== El problema ===== */
+  .pains{display:grid;gap:14px;margin-top:30px}
+  .pains .tx{padding:20px 20px 24px}
+  .pains h3{font-size:22px;line-height:1.12;margin-bottom:8px}
+  .pains p{font-size:15.5px}
+  .pv{position:relative;height:178px;padding:22px 20px 0;overflow:hidden;border-radius:22px 22px 0 0;background:radial-gradient(80% 90% at 80% 0%,rgba(48,94,74,.5),transparent 70%)}
+  .pv.solo{height:100%;padding:26px 20px;display:flex;flex-direction:column;justify-content:center;border-radius:22px}
+  .pv.solo .job{font-size:15px}.pv.solo .job i{height:20px}.pv.solo .job + .job{margin-top:20px}.pv.solo .again{margin-top:24px;font-size:15px}
+  .job{display:grid;grid-template-columns:84px 1fr;align-items:center;gap:10px;font-size:13.5px;color:var(--text-2)}
+  .job + .job{margin-top:16px}
+  .job i{display:block;height:16px;border-radius:5px;background:rgba(93,107,99,.22);overflow:hidden}
+  .job i::after{content:"";display:block;height:100%;width:var(--w);border-radius:5px;background:repeating-linear-gradient(115deg,#75837b 0 7px,#65736b 7px 14px)}
+  .job.now i::after{background:var(--neon);box-shadow:0 0 16px rgba(197,247,64,.6)}
+  .js .pv .job i::after{width:0;transition:width 1.3s cubic-bezier(.3,.7,.2,1);transition-delay:calc(var(--i) * .25s + .3s)}
+  .js .in .job i::after{width:var(--w)}
+  .again{margin-top:16px;font-size:13.5px;color:var(--neon);display:flex;gap:8px;align-items:center}
+  .q{position:absolute;padding:10px 15px;border-radius:14px;font-family:var(--display);font-weight:700;font-size:15px;color:var(--white);background:#142019;border:1px solid var(--line);box-shadow:0 16px 30px -14px #000}
+  .q1{left:7%;top:24px;transform:rotate(-4deg)}.q2{right:7%;top:62px;transform:rotate(3deg)}.q3{left:14%;top:112px;transform:rotate(-2deg);background:var(--neon);color:var(--bg);border-color:transparent}
 
-  /* ===== Gráfico XY ===== */
-  .xy{margin-top:24px;border:1px solid var(--line);border-radius:20px;background:radial-gradient(90% 70% at 80% 0%,rgba(48,94,74,.35),transparent 70%),var(--bg-2);padding:16px 12px 10px}
-  .xy-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:0 4px 6px}
-  .xy-title{font-family:var(--display);font-stretch:106%;font-weight:700;font-size:16px;color:var(--white)}
-  .xy-leg{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-2)}
-  .xy-leg i{display:inline-block;width:18px;height:3px;border-radius:2px;margin-left:6px}
-  .xy-leg .l-ia{background:var(--neon);box-shadow:0 0 6px var(--neon)}
-  .xy-leg .l-no{background:repeating-linear-gradient(90deg,#9F9587 0 5px,transparent 5px 9px)}
-  .xy svg{display:block;width:100%;height:auto;overflow:visible}
-  .xy-grid line{stroke:rgba(48,94,74,.45);stroke-width:1}
-  .xy-axis line{stroke:#9F9587;stroke-width:1.5}
-  .xy-x text,.xy-y{fill:#9F9587;font-family:"JetBrains Mono",monospace;font-size:19px;text-anchor:middle}
-  .xy-area{fill:url(#xyFill);opacity:0;transition:opacity 1s ease .9s}
-  .xy-ia{fill:none;stroke:#C5F740;stroke-width:4;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(197,247,64,.6))}
-  .xy-no{fill:none;stroke:#9F9587;stroke-width:3;stroke-dasharray:9 8;stroke-linecap:round}
-  .xy-dot.ia{fill:#C5F740;filter:drop-shadow(0 0 6px rgba(197,247,64,.9))}
-  .xy-dot.no{fill:#9F9587}
-  .xy-tag rect{fill:#020604;stroke-width:1.5}
-  .xy-tag.ia rect{stroke:#C5F740}
-  .xy-tag.no rect{stroke:#9F9587}
-  .xy-tag text{font-family:Inter,system-ui,sans-serif;font-size:20px;font-weight:600;text-anchor:middle}
-  .xy-tag.ia text{fill:#C5F740}
-  .xy-tag.no text{fill:#DDDAD7}
-  .xy-note{font-size:11.5px;color:var(--meta);padding:2px 4px 0;text-align:right}
-  .js .xy-ia{stroke-dasharray:900;stroke-dashoffset:900}
-  .js .xy-no{opacity:0}
-  .js .xy-dot,.js .xy-tag{opacity:0}
-  .xy.in .xy-ia{stroke-dashoffset:0;transition:stroke-dashoffset 1.6s cubic-bezier(.6,0,.2,1)}
-  .xy.in .xy-no{opacity:1;transition:opacity .6s ease .2s}
-  .xy.in .xy-area{opacity:1}
-  .xy.in .xy-dot,.xy.in .xy-tag{opacity:1;transition:opacity .5s ease 1.4s}
+  /* ===== Sistemas: cada cuadro muestra el sistema trabajando ===== */
+  .sys{display:grid;gap:14px;margin-top:32px}
+  .sys article{display:flex;flex-direction:column;overflow:hidden;min-width:0}
+  .vz{position:relative;height:226px;overflow:hidden;background:radial-gradient(75% 90% at 50% 0%,rgba(48,94,74,.6),transparent 75%),radial-gradient(rgba(197,247,64,.13) 1px,transparent 1.4px) 0 0/18px 18px}
+  .vz::after{content:"";position:absolute;inset:auto 0 0;height:46px;background:linear-gradient(transparent,#0a110d);pointer-events:none}
+  .vz img{display:block;object-fit:cover}
+  .sys .tx{display:flex;gap:14px;align-items:flex-start;padding:16px 18px 22px;position:relative;z-index:1}
+  .sys h3{font-size:20px;line-height:1.12;margin-bottom:5px}
+  .sys p{font-size:15px;line-height:1.45}
+  /* estrategia */
+  .ang{position:absolute;left:18px;right:18px;top:20px;display:grid;gap:9px}
+  .ang div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:13px;background:rgba(9,15,11,.88);border:1px solid var(--line);font-size:14px;color:var(--meta)}
+  .ang b{font-family:var(--display);font-weight:700;color:var(--text-2)}
+  .ang .on{background:linear-gradient(100deg,rgba(197,247,64,.2),rgba(20,32,25,.95));border-color:var(--neon);box-shadow:0 0 34px -8px rgba(197,247,64,.55);transform:scale(1.03)}
+  .ang .on b{color:var(--white)}.ang .on span{color:var(--neon)}
+  /* creación */
+  .edit{position:absolute;inset:18px 18px 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px}
+  .edit .ph{height:190px;aspect-ratio:9/16;border-radius:13px;border:1px solid rgba(197,247,64,.5);box-shadow:0 0 40px -10px rgba(197,247,64,.5)}
+  .tl{position:relative;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-content:start;padding:12px;border-radius:13px;background:rgba(5,9,7,.92);border:1px solid var(--line)}
+  .tl .fr{display:flex;gap:3px;overflow:hidden;border-radius:7px}
+  .tl .fr img{flex:1 1 0;min-width:0;height:60px}
+  .tl .wv{display:flex;align-items:center;gap:2px;height:36px;padding:0 6px;border-radius:7px;background:rgba(197,247,64,.1);overflow:hidden}
+  .tl .wv i{flex:1;min-width:1px;border-radius:2px;background:var(--neon);height:var(--h)}
+  .tl > *{min-width:0}
+  .tl .sb{display:flex;gap:4px;overflow:hidden}
+  .tl .sb span{flex:none;padding:5px 8px;border-radius:6px;background:#1c2a22;font-size:11px;font-weight:600;color:var(--white);white-space:nowrap;overflow:hidden}
+  @media (max-width:899px){.tl .sb span:nth-child(3){display:none}.tl .sb span{font-size:10px;padding:5px 6px}}
+  .tl .hd{position:absolute;top:6px;bottom:8px;width:2px;left:18%;background:var(--white);box-shadow:0 0 10px var(--white);animation:head 6s linear infinite}
+  .tl .hd::before{content:"";position:absolute;top:0;left:-4px;width:10px;height:10px;border-radius:3px;background:var(--white)}
+  @keyframes head{0%{left:5%}100%{left:95%}}
+  /* imagen */
+  .fan img{position:absolute;left:50%;top:24px;width:134px;height:auto;aspect-ratio:4/5;border-radius:11px;border:1px solid rgba(248,248,248,.18);box-shadow:0 24px 40px -18px #000;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+  .fan img:nth-child(1){transform:translateX(-112%) rotate(-9deg) translateY(12px)}
+  .fan img:nth-child(2){transform:translateX(12%) rotate(9deg) translateY(12px)}
+  .fan img:nth-child(3){transform:translateX(-50%) scale(1.08)}
+  .card:hover .fan img:nth-child(1){transform:translateX(-122%) rotate(-12deg) translateY(12px)}
+  .card:hover .fan img:nth-child(2){transform:translateX(22%) rotate(12deg) translateY(12px)}
+  /* variaciones */
+  .vers{position:absolute;inset:22px 18px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:340px;margin:0 auto}
+  .vers figure{position:relative}
+  .vers img{width:100%;aspect-ratio:9/16;border-radius:11px;border:1px solid var(--line)}
+  .vers figure:nth-child(2){transform:translateY(16px)}
+  .vers figure:nth-child(3){transform:translateY(5px)}
+  .vers figcaption{position:absolute;left:6px;top:6px;padding:3px 8px;border-radius:6px;background:rgba(2,6,4,.82);font-size:11px;font-weight:600;color:var(--white)}
+  .vers figure:nth-child(2) img{border-color:var(--neon)}
+  /* métricas */
+  .mt{position:absolute;inset:20px 18px auto;display:grid;gap:9px}
+  .mt div{display:grid;grid-template-columns:30px 1fr auto;gap:11px;align-items:center;padding:7px 11px 7px 7px;border-radius:12px;background:rgba(9,15,11,.88);border:1px solid var(--line)}
+  .mt img{width:30px;height:42px;border-radius:6px}
+  .mt i{display:block;height:9px;border-radius:5px;background:rgba(93,107,99,.28);overflow:hidden}
+  .mt i::after{content:"";display:block;height:100%;width:var(--w);border-radius:5px;background:#75837b}
+  .mt .on{border-color:var(--neon);box-shadow:0 0 30px -10px rgba(197,247,64,.6)}
+  .mt .on i::after{background:var(--neon);box-shadow:0 0 12px var(--neon)}
+  .mt em{font-style:normal;font-size:12px;font-weight:600;color:var(--meta)}
+  .mt .on em{padding:4px 9px;border-radius:7px;background:var(--neon);color:var(--bg)}
+  .js .mt i::after{width:0;transition:width 1.2s cubic-bezier(.3,.7,.2,1) .4s}
+  .js .in .mt i::after{width:var(--w)}
+  /* escalado */
+  .sc{position:absolute;inset:0}
+  .sc svg{position:absolute;inset:0;width:100%;height:100%}
+  .sc .ln{fill:none;stroke:var(--neon);stroke-width:3;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 8px rgba(197,247,64,.7))}
+  .js .sc .ln{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s ease .3s}
+  .js .in .sc .ln{stroke-dashoffset:0}
+  .dec{position:absolute;z-index:1;left:18px;top:20px;display:grid;gap:8px}
+  .dec span{display:flex;align-items:center;gap:10px;width:max-content;padding:9px 14px;border-radius:11px;font-size:14px;font-weight:600;color:var(--text-2);background:rgba(9,15,11,.92);border:1px solid var(--line)}
+  .dec i{width:9px;height:9px;border-radius:50%;background:#e0604f}
+  .dec span:nth-child(2) i{background:#e8c25a}
+  .dec span:nth-child(3){background:var(--neon);color:var(--bg);border-color:transparent;box-shadow:0 0 34px -6px rgba(197,247,64,.7)}
+  .dec span:nth-child(3) i{background:var(--bg)}
+  .instead{margin-top:34px;font-family:var(--display);font-stretch:112%;font-weight:800;font-size:clamp(24px,6.6vw,36px);line-height:1.08;letter-spacing:-.025em;color:var(--white)}
 
-  .proof-wide{margin-top:22px;border:1px solid rgba(197,247,64,.45);border-radius:18px;overflow:hidden;background:var(--bg-2);max-width:100%}
-  .proof-wide .zoom{display:block;width:100%;max-width:100%;overflow:hidden;cursor:zoom-in;background:#fff}
-  .proof-wide img{display:block;width:100%;max-width:100%;height:auto}
-  .proof-wide figcaption{padding:14px 16px;font-size:14.5px;color:var(--text-2)}
-  .proof-wide figcaption b{color:var(--neon)}
+  /* ===== Módulos: ruta ===== */
+  .mods{list-style:none;position:relative;margin-top:32px}
+  .mods::before{content:"";position:absolute;left:25px;top:26px;bottom:60px;width:2px;background:linear-gradient(var(--neon),rgba(197,247,64,.35) 60%,rgba(48,94,74,.3))}
+  .mods .card{min-width:0}
+  .mods li{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:start}
+  .mods li + li{margin-top:12px}
+  .mods .no{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;font-family:var(--display);font-stretch:112%;font-weight:800;font-size:22px;color:var(--neon);background:#0b130e;border:1px solid rgba(197,247,64,.45);box-shadow:0 0 0 6px var(--bg),0 0 26px -6px rgba(197,247,64,.5)}
+  .mods .card{padding:18px 18px 20px}
+  .mods h3{font-size:20px;line-height:1.12;margin-bottom:6px}
+  .mods p{font-size:15px;line-height:1.45}
+  .mods .last .no{color:var(--bg);background:var(--neon)}
+  .thumbs{display:flex;gap:7px;margin-top:14px}
+  .thumbs img{display:block;flex:1 1 0;min-width:0;max-width:64px;aspect-ratio:9/16;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
 
-  /* ===== Detalle de cada día dentro del stack ===== */
-  .more{margin-top:8px}
-  .more summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--neon)}
-  .more summary::-webkit-details-marker{display:none}
-  .more summary::after{content:"+";font-size:15px;line-height:1;transition:transform .2s}
-  .more[open] summary::after{transform:rotate(45deg)}
-  .more ul{list-style:none;display:grid;gap:6px;margin-top:10px}
-  .more li{position:relative;padding-left:14px;font-size:14px;color:var(--text-2)}
-  .more li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--neon)}
+  /* ===== Quién enseña ===== */
+  .me{display:block;width:100%;height:auto;border-radius:22px;border:1px solid var(--line);box-shadow:0 40px 90px -50px rgba(197,247,64,.5)}
+  .me{margin-top:24px}
+  #nicolai .muted + .muted{margin-top:12px}
+  .shot{display:block;margin-top:30px;border-radius:18px;overflow:hidden;background:#fff;border:1px solid rgba(197,247,64,.4);cursor:zoom-in;max-width:567px;box-shadow:0 40px 90px -50px rgba(197,247,64,.5)}
+  .shot img{display:block;width:100%;height:auto}
+  #ejemplos{padding-top:36px}
+  .hero{padding-bottom:40px}
+
+  /* ===== Para quién ===== */
+  .who .card{padding:22px 20px 24px}
+  .who h3{font-size:21px;line-height:1.14;margin:18px 0 8px}
+  .who p{font-size:15.5px}
+  .not-for{margin-top:18px;font-size:15px}
+  .not-for b{color:var(--white)}
+
+  /* ===== Oferta y preguntas ===== */
+  .stack{border-color:transparent;background:linear-gradient(180deg,#101a13,#070c09);box-shadow:0 0 0 1px rgba(197,247,64,.55),0 0 0 7px rgba(197,247,64,.06),0 50px 120px -40px rgba(197,247,64,.45)}
+  .stack-list > li{padding:20px 0}
+  .stack-list b{font-size:19px}
+  .stack-list > li.main b{font-size:21px}
+  .stack-total .btn-ghost,.final .btn-ghost{max-width:none;margin-top:12px}
+  .faq{display:grid;gap:10px;margin-top:26px}
+  .faq details,.faq details:last-child{border:1px solid var(--line-soft);border-radius:16px;padding:17px 18px;background:linear-gradient(180deg,#0c140f,#080d0a);transition:border-color .2s}
+  .faq details[open],.faq details:hover{border-color:rgba(197,247,64,.4)}
 
   /* ===== Visor de capturas ===== */
   .lightbox{border:0;padding:0;background:transparent;max-width:min(560px,94vw);max-height:92vh;margin:auto}
@@ -351,8 +347,6 @@ fbq('track', 'PageView');
   .lb-close{position:fixed;top:14px;right:14px;width:42px;height:42px;border-radius:50%;background:var(--neon);color:var(--bg);font-weight:800;font-size:16px}
 
   /* ===== FAQ ===== */
-  .faq{margin-top:20px}
-  .faq details{border-bottom:1px solid var(--line-soft);padding:16px 0}
   .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;font-weight:600;font-size:16px;color:var(--white)}
   .faq summary::-webkit-details-marker{display:none}
   .faq summary::after{content:"+";color:var(--neon);font-size:20px;line-height:1}
@@ -382,49 +376,54 @@ fbq('track', 'PageView');
     .wrap,.nav{max-width:1080px}
     .logo img{height:52px}
     .hero .wrap{max-width:720px;text-align:center}
-    .hero-video{max-width:340px}
+    .hero-video{max-width:300px}
+    .split.mid{align-items:center}
+    .rail.yts{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 14px}
+    .rail.yts > figure{max-width:none}
+    .me{order:-1;margin-top:0}
+    .pains{grid-template-columns:1fr 1fr}
+    .sys{grid-template-columns:repeat(6,1fr);gap:16px}
+    .sys article{grid-column:span 2}
+    .sys .w4{grid-column:span 4}
+    .sys .w6{grid-column:1/-1;flex-direction:row-reverse;align-items:center}
+    .sys .w6 .vz{flex:1.5;height:236px}
+    .sys .w6 .vz::after{display:none}
+    .sys .w6 .tx{flex:1;padding:28px}
+    .tl .fr img{height:66px}
+    .mods{max-width:760px;margin-left:auto;margin-right:auto}
+    .shot{margin-left:auto;margin-right:auto}
+    .hero h1{font-size:50px}
     .hero .btn{max-width:420px;margin:0 auto}
     .split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
     .split > :first-child h2{margin-top:14px}
-    .who,.vs{grid-template-columns:1fr 1fr}
-    .machine{padding:26px 24px}
-    .mflow{grid-template-columns:repeat(5,1fr);gap:14px}
-    .mflow::before,.mflow::after{left:10%;right:10%;top:21px;bottom:auto;width:auto;height:2px}
-    .mflow::after{transform:scaleX(0);transform-origin:left}
-    .mflow li{flex-direction:column;align-items:center;text-align:center}
-    .mpulse{top:17px;left:10%}
-    .machine.in .mpulse{animation-name:mrunx}
-    @keyframes mrunx{0%{left:10%;opacity:0}10%,85%{opacity:1}100%{left:90%;opacity:0}}
-    .spend{grid-template-columns:1fr 1fr;align-items:start}
-    .xy{padding:22px 22px 12px}
+    .who{grid-template-columns:repeat(3,1fr)}
     .narrow-p{max-width:720px}
-    .proof-wide{max-width:620px;margin-left:auto;margin-right:auto}
     .rail{margin:28px 0 0;padding:4px 0 8px;justify-content:flex-start}
     .rail > figure{flex:1 1 0;min-width:0;max-width:280px}
     .narrow{max-width:720px}
     .final .btn{max-width:420px;margin:0 auto}
+    .final .btn-ghost{max-width:420px}
     .sticky{display:none}
     body{padding-bottom:0}
   }
-  .vs.single{grid-template-columns:1fr;max-width:560px;margin-left:auto;margin-right:auto}
-  @media (prefers-reduced-motion:reduce){.race.in .race-track i{transition:none}}
-  @media (prefers-reduced-motion:reduce){.video-caption.top .arrow,.machine.in .mpulse,.machine.in .mloop svg{animation:none}html{scroll-behavior:auto}}
+  /* ===== Títulos y subtítulos centrados (22 dic 2026) ===== */
+  h1,h2,.hero .sub,.yt-t,.instead,.not-for,.fine-print,h2 ~ .muted{text-align:center;text-wrap:balance}
+  .head-c,.narrow-p,h2 ~ .muted{margin-left:auto;margin-right:auto}
+  h2{max-width:820px;margin-left:auto;margin-right:auto}
+  @media (prefers-reduced-motion:reduce){.video-caption.top .arrow,.tl .hd{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<!-- ============ HERO (el logo va dentro para compartir el fondo) ============ -->
+<!-- ============ INICIO ============ -->
 <header class="hero">
   <nav class="nav">
-    <div class="logo"><img src="logo-avatar-ads.webp" alt="Avatar Ads 1.0" width="900" height="330"></div>
+    <div class="logo"><img src="logo-avatar-ads.webp" alt="Avatar Ads" width="900" height="330"></div>
   </nav>
   <div class="wrap">
-    <div>
-      <h1>El sistema para crear anuncios con IA <span class="b">que escalan tus ventas.</span></h1>
-      <p class="sub">13 veces más económicos que otras herramientas, sin conocimientos técnicos y listos en minutos.</p>
-
-      <!-- VIDEO 1 (principal): el anuncio de Avatar Ads 1.0 -->
-      <figure class="hero-video">
+    <h1>Aprende a usar la inteligencia artificial para conseguir <span class="b">más clientes y ventas con Facebook Ads.</span></h1>
+    <p class="sub">El programa para dueños de negocio y freelancers que quieren dominar la IA y escalar sus campañas sin depender de una agencia.</p>
+    <figure class="hero-video">
         <figcaption class="video-caption top">Anuncio creado con el sistema Avatar Ads
           <svg class="arrow" width="22" height="26" viewBox="0 0 22 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2c8 1 13 7 12 19"/><path d="M10 17l5 5 4-6"/></svg>
         </figcaption>
@@ -438,331 +437,162 @@ fbq('track', 'PageView');
             <span class="txt">Activar sonido</span>
           </button>
         </div>
-      </figure>
-
-      <a class="btn" href="#inscripcion">Ver todo lo que incluye
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
-      </a>
-    </div>
+    </figure>
+    <a class="btn" href="#inscripcion">Ver todo lo que incluye <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
   </div>
 </header>
 
-<!-- ============ EJEMPLOS ============ -->
-<!-- Orden (2 nov 2026): dentista (marketing/embudos/videos landing/06) · profesor de inglés (marketing/embudos/videos landing/07) · reel de podcast (marketing/reels/07-podcast-seedance-centavos) · labial (marketing/embudos/videos landing/02-labial-auto). Los dos del sérum pasaron a #variaciones. -->
+<!-- ============ ANUNCIOS DE EJEMPLO ============ -->
 <section class="alt" id="ejemplos">
   <div class="wrap">
-    <h2>Hechos para vender. <span class="b">Sin cámaras ni productora.</span></h2>
-    <p class="muted">Todos hechos con IA, para productos, servicios y marcas. Úsalo en tu negocio o véndelo como servicio.</p>
-
-    <div class="rail">
-      <figure>
-        <div class="video-slot"><video src="videos/ejemplo-dental.mp4" poster="videos/ejemplo-dental.jpg" playsinline muted loop preload="none" aria-label="Ejemplo: anuncio de una clínica dental hecho con IA"></video>
-          <button type="button" class="snd" aria-pressed="false" aria-label="Activar sonido">
-            <svg class="off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>
-            <svg class="on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7M19 5a10 10 0 010 14"/></svg>
-            <span class="txt">Activar sonido</span>
-          </button>
-        </div>
-        <figcaption><b>Anuncio para servicio</b><span class="muted">Clínica dental · agenda una valoración</span></figcaption>
-      </figure>
-      <figure>
-        <div class="video-slot"><video src="videos/ejemplo-ingles.mp4" poster="videos/ejemplo-ingles.jpg" playsinline muted loop preload="none" aria-label="Ejemplo: anuncio de una clase gratuita de inglés hecho con IA"></video>
-          <button type="button" class="snd" aria-pressed="false" aria-label="Activar sonido">
-            <svg class="off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>
-            <svg class="on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7M19 5a10 10 0 010 14"/></svg>
-            <span class="txt">Activar sonido</span>
-          </button>
-        </div>
-        <figcaption><b>Anuncio para leads</b><span class="muted">Clase gratuita de inglés · registro</span></figcaption>
-      </figure>
-      <figure>
-        <div class="video-slot"><video src="videos/ejemplo-podcast.mp4" poster="videos/ejemplo-podcast.jpg" playsinline muted loop preload="none" aria-label="Ejemplo: reel en formato podcast con dos avatares de IA"></video>
-          <button type="button" class="snd" aria-pressed="false" aria-label="Activar sonido">
-            <svg class="off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>
-            <svg class="on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7M19 5a10 10 0 010 14"/></svg>
-            <span class="txt">Activar sonido</span>
-          </button>
-        </div>
-        <figcaption><b>Formato podcast</b><span class="muted">Dos avatares IA conversando en un estudio</span></figcaption>
-      </figure>
-      <figure>
-        <div class="video-slot"><video src="videos/ejemplo-labial.mp4" poster="videos/ejemplo-labial.jpg" playsinline muted loop preload="none" aria-label="Ejemplo UGC: avatar con IA presentando un labial"></video>
-          <button type="button" class="snd" aria-pressed="false" aria-label="Activar sonido">
-            <svg class="off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>
-            <svg class="on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7M19 5a10 10 0 010 14"/></svg>
-            <span class="txt">Activar sonido</span>
-          </button>
-        </div>
-        <figcaption><b>Anuncio UGC</b><span class="muted">Habla, se mueve y presenta el producto</span></figcaption>
-      </figure>
-    </div>
+    <h2>Estos anuncios se hicieron con IA. <span class="b">Así pueden verse los tuyos.</span></h2>
+    <p class="muted narrow-p">Sin cámaras, sin actores y sin editores. Para productos, servicios y captación de clientes.</p>
+  </div>
+<div class="car" id="car">
+  <div class="item"><span class="rubro">Clínica dental</span><div class="slot"><video src="videos/ejemplo-antes-despues-dental.mp4" poster="videos/ejemplo-antes-despues-dental.jpg" playsinline muted loop preload="none" aria-label="Anuncio de limpieza dental hecho con IA"></video><button type="button" class="snd" aria-pressed="false" aria-label="Activar sonido"></button></div></div>
+  <div class="item"><span class="rubro">Producto skincare</span><div class="slot"><video src="videos/ejemplo-serum.mp4" poster="videos/ejemplo-serum.jpg" playsinline muted loop preload="none" aria-label="Anuncio de un sérum hecho con IA"></video><button type="button" class="snd" aria-pressed="false" aria-label="Activar sonido"></button></div></div>
+  <div class="item"><span class="rubro">UGC</span><div class="slot"><video src="videos/ejemplo-labial.mp4" poster="videos/ejemplo-labial.jpg" playsinline muted loop preload="none" aria-label="Anuncio UGC de una chica en el carro hecho con IA"></video><button type="button" class="snd" aria-pressed="false" aria-label="Activar sonido"></button></div></div>
+  <div class="item"><span class="rubro">Marca de café</span><div class="slot"><video src="videos/ejemplo-cumbre-a.mp4" poster="videos/ejemplo-cumbre-a.jpg" playsinline muted loop preload="none" aria-label="Anuncio de un café hecho con IA"></video><button type="button" class="snd" aria-pressed="false" aria-label="Activar sonido"></button></div></div>
+  <div class="item"><span class="rubro">Marca de termos</span><div class="slot"><video src="videos/ejemplo-termo-b.mp4" poster="videos/ejemplo-termo-b.jpg" playsinline muted loop preload="none" aria-label="Anuncio de un termo hecho con IA"></video><button type="button" class="snd" aria-pressed="false" aria-label="Activar sonido"></button></div></div>
+  <div class="item"><span class="rubro">Clínica dental <small>B</small></span><div class="slot"><video src="videos/ejemplo-dental.mp4" poster="videos/ejemplo-dental.jpg" playsinline muted loop preload="none" aria-label="Anuncio de una clínica dental hecho con IA"></video><button type="button" class="snd" aria-pressed="false" aria-label="Activar sonido"></button></div></div>
+  <div class="item"><span class="rubro">Clase de inglés</span><div class="slot"><video src="videos/ejemplo-ingles.mp4" poster="videos/ejemplo-ingles.jpg" playsinline muted loop preload="none" aria-label="Anuncio de una clase de inglés hecho con IA"></video><button type="button" class="snd" aria-pressed="false" aria-label="Activar sonido"></button></div></div>
+</div>
+  <div class="wrap">
+    <p class="fine-print" style="margin-top:0">Las marcas y los negocios de estos ejemplos son ficticios.</p>
   </div>
 </section>
 
-<!-- ============ VARIACIONES (2 nov 2026): sérum ALBA (marketing/embudos/videos landing/08) y café CUMBRE (marketing/embudos/videos landing/16) ============ -->
-<section id="variaciones">
+<!-- ============ EL PROBLEMA ============ -->
+<section id="problema">
   <div class="wrap">
-    <h2>De un solo anuncio, <span class="b">decenas de variaciones para testear.</span></h2>
-    <p class="muted">Cambia el hook, el personaje, el guion o el formato, y deja que los datos te digan cuál gana.</p>
-    <h3 class="pair-name">Sérum ALBA</h3>
-    <div class="pair">
-      <figure>
-        <div class="video-slot"><video src="videos/ejemplo-serum.mp4" poster="videos/ejemplo-serum.jpg" playsinline muted loop preload="none" aria-label="Versión A: anuncio de un sérum con una avatar de IA hablando a cámara"></video>
-          <span class="num">Versión A</span>
-          <button type="button" class="snd" aria-pressed="false" aria-label="Activar sonido">
-            <svg class="off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>
-            <svg class="on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7M19 5a10 10 0 010 14"/></svg>
-            <span class="txt">Activar sonido</span>
-          </button>
+    <h2 class="head-c">Vender con Facebook Ads te pide dos cosas: <span class="b">tiempo y estrategia.</span></h2>
+    <p class="muted narrow-p">Y cuando llevas tu negocio casi solo, las dos te faltan.</p>
+    <div class="pains">
+      <article class="card rv">
+        <div class="pv solo" role="img" aria-label="Guion, grabación y edición. Y otra vez con el siguiente anuncio.">
+          <div class="job" style="--w:45%;--i:0">Guion<i></i></div><div class="job" style="--w:78%;--i:1">Grabación<i></i></div><div class="job" style="--w:96%;--i:2">Edición<i></i></div>
+          <div class="again"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6"/><path d="M20 5v6h-6"/></svg>Y otra vez con el siguiente anuncio</div>
         </div>
-        <figcaption>Avatar a cámara + B-rolls</figcaption>
-      </figure>
-      <figure>
-        <div class="video-slot"><video src="videos/ejemplo-serum-voz.mp4?v=2" poster="videos/ejemplo-serum-voz.jpg?v=2" playsinline muted loop preload="none" aria-label="Versión B: el mismo anuncio del sérum con voz en off y B-rolls"></video>
-          <span class="num">Versión B</span>
-          <button type="button" class="snd" aria-pressed="false" aria-label="Activar sonido">
-            <svg class="off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>
-            <svg class="on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7M19 5a10 10 0 010 14"/></svg>
-            <span class="txt">Activar sonido</span>
-          </button>
-        </div>
-        <figcaption>Voz en off + B-rolls</figcaption>
-      </figure>
-    </div>
-    <h3 class="pair-name">Café CUMBRE</h3>
-    <div class="pair">
-      <figure>
-        <div class="video-slot"><video src="videos/ejemplo-cumbre-a.mp4" poster="videos/ejemplo-cumbre-a.jpg" playsinline muted loop preload="none" aria-label="Versión A: anuncio de café con un avatar de IA hablando a cámara"></video>
-          <span class="num">Versión A</span>
-          <button type="button" class="snd" aria-pressed="false" aria-label="Activar sonido">
-            <svg class="off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>
-            <svg class="on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7M19 5a10 10 0 010 14"/></svg>
-            <span class="txt">Activar sonido</span>
-          </button>
-        </div>
-        <figcaption>Avatar a cámara + B-rolls</figcaption>
-      </figure>
-      <figure>
-        <div class="video-slot"><video src="videos/ejemplo-cumbre-b.mp4" poster="videos/ejemplo-cumbre-b.jpg" playsinline muted loop preload="none" aria-label="Versión B: el mismo anuncio del café, con escenas de un día y voz en off"></video>
-          <span class="num">Versión B</span>
-          <button type="button" class="snd" aria-pressed="false" aria-label="Activar sonido">
-            <svg class="off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>
-            <svg class="on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7M19 5a10 10 0 010 14"/></svg>
-            <span class="txt">Activar sonido</span>
-          </button>
-        </div>
-        <figcaption>Un día en su vida + voz en off</figcaption>
-      </figure>
-    </div>
-    <div class="same">
-      <h3>Siempre el mismo. <span class="b">En cada escena.</span></h3>
-      <ul class="checks">
-        <li><span><b>Tu producto:</b> misma forma, misma etiqueta.</span></li>
-        <li><span><b>Tu avatar:</b> misma cara, en todas las tomas.</span></li>
-        <li><span><b>El ambiente:</b> el mismo lugar y la misma luz, de principio a fin.</span></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- ============ ESTÁTICOS (2 nov 2026): imágenes de Nano Banana en ../Avatar Ads - Negocios ejemplo/cumbre/anuncios/16-ejemplo-producto-cumbre/estaticos-v2/nano-banana/ ============ -->
-<section class="alt" id="estaticos">
-  <div class="wrap">
-    <h2>Tu video también <span class="b">se convierte en anuncios de imagen.</span></h2>
-    <p class="muted">El sistema toma el ángulo, el guion y las imágenes de tu video, y crea anuncios estáticos para feed e historias.</p>
-    <figure class="from-video">
-      <img src="videos/ejemplo-cumbre-a.jpg" alt="Primer cuadro del anuncio en video de café CUMBRE" width="720" height="1280" loading="lazy">
-      <figcaption>Tu anuncio en video</figcaption>
-    </figure>
-    <svg class="from-arrow" width="28" height="36" viewBox="0 0 24 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v25M5 21l7 7 7-7"/></svg>
-    <div class="rail stills">
-      <figure><a class="zoom" href="estaticos/cumbre-intenso.webp?v=2"><img src="estaticos/cumbre-intenso.webp?v=2" alt="Anuncio de imagen de café CUMBRE: Intenso. Sin amargura." width="720" height="965" loading="lazy"></a></figure>
-      <figure><a class="zoom" href="estaticos/cumbre-le-ganan-al-dia.webp"><img src="estaticos/cumbre-le-ganan-al-dia.webp" alt="Anuncio de imagen de café CUMBRE: Para los que le ganan al día, con tres razones y la bolsa" width="720" height="965" loading="lazy"></a></figure>
-      <figure><a class="zoom" href="estaticos/cumbre-ritual.webp?v=2"><img src="estaticos/cumbre-ritual.webp?v=2" alt="Anuncio de imagen de café CUMBRE con un avatar de IA: Tu ritual antes de que empiece todo." width="720" height="965" loading="lazy"></a></figure>
-    </div>
-  </div>
-</section>
-
-<!-- ============ VIDEO vs. ANUNCIO (el sistema = máquina de anuncios) ============ -->
-<section id="sistema">
-  <div class="wrap">
-    <h2>No es solo un video que parece real. <span class="b">Es un anuncio diseñado para vender.</span></h2>
-    <p class="muted narrow-p">Que no se note la IA genera confianza. Lo que vende es el ángulo, el guion y testear muchas versiones: eso hace el sistema.</p>
-
-    <div class="vs single">
-      <article class="win">
-        <span class="vs-tag">Un anuncio con el Sistema Avatar Ads</span>
-        <ul class="checks">
-          <li>Ángulo y hook pensados para tu público.</li>
-          <li>Guion persuasivo: hook, desarrollo y CTA.</li>
-          <li>Un avatar realista que genera confianza.</li>
-          <li>Decenas de versiones para testear y escalar.</li>
-        </ul>
+      </article>
+      <article class="card rv" style="--d:1">
+        <div class="pv" aria-hidden="true"><span class="q q1">¿Es rentable?</span><span class="q q2">¿Lo apago?</span><span class="q q3">¿Le subo el presupuesto?</span></div>
+        <div class="tx"><h3>No sabes qué decisión tomar.</h3><p>Sin un criterio claro, adivinas. Y cada decisión a ciegas la pagas con tu dinero.</p></div>
       </article>
     </div>
-
-    <div class="machine" id="machine">
-      <p class="machine-title">Tu máquina de anuncios</p>
-      <ol class="mflow">
-        <span class="mpulse" aria-hidden="true"></span>
-        <li style="--i:0"><span class="mnode"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0012 3z"/></svg></span><div><span class="mnum">01</span><b>Idea y ángulo</b><small>El sistema te pregunta y define a quién le hablas.</small></div></li>
-        <li style="--i:1"><span class="mnode"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><div><span class="mnum">02</span><b>Guion</b><small>Hook, desarrollo y CTA pensados para vender.</small></div></li>
-        <li style="--i:2"><span class="mnode"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg></span><div><span class="mnum">03</span><b>Avatar y video</b><small>Un avatar realista que habla por tu marca.</small></div></li>
-        <li style="--i:3"><span class="mnode"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></svg></span><div><span class="mnum">04</span><b>Edición</b><small>Subtítulos, ritmo, efectos y CTA: toda la edición, sin editores.</small></div></li>
-        <li class="last" style="--i:4"><span class="mnode"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><div><span class="mnum">05</span><b>Testear y escalar</b><small>Decenas de versiones para encontrar tus ganadores.</small></div></li>
-      </ol>
-      <div class="mloop"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg><span>Y vuelve a empezar: cada ángulo nuevo es otro anuncio, en minutos.</span></div>
-    </div>
   </div>
 </section>
 
-<!-- ============ EL SISTEMA MÁS ECONÓMICO ============ -->
-<section id="economico">
-  <div class="wrap narrow">
-    <h2>Calidad hiperrealista, <span class="b">13 veces más barata.</span></h2>
-    <p class="muted">Un anuncio de 30 s cuesta <b class="hl">hasta ~$13</b> en otras herramientas y <b class="hl">~$1</b> con el Sistema Avatar Ads. Con el mismo dinero, haces <b class="hl">~13</b>.</p>
-
-    <!-- Carrera de costo (30 oct 2026): las dos barras crecen a la misma velocidad ($ por segundo de animación); la verde se detiene en $1, la gris sigue hasta $13 -->
-    <div class="race" id="spend">
-      <p class="race-head">Costo de 1 anuncio de 30 segundos</p>
-      <div class="race-row them" style="--w:100%;--t:3.2s">
-        <div class="race-top"><span class="race-name">Otras herramientas</span><span class="race-val"><small>hasta</small> <b class="race-num" data-to="13">~$13</b></span></div>
-        <div class="race-track"><i></i></div>
-        <ul class="race-logos">
-          <li><img src="competencia/logo-higgsfield.webp" alt="" width="24" height="24" loading="lazy">Higgsfield</li>
-          <li><img src="competencia/logo-heygen.webp" alt="" width="24" height="24" loading="lazy">HeyGen</li>
-          <li><img src="competencia/logo-arcads.webp" alt="" width="24" height="24" loading="lazy">Arcads</li>
-        </ul>
-      </div>
-      <div class="race-row us" style="--w:7.7%;--t:.25s">
-        <div class="race-top"><span class="race-name">Sistema Avatar Ads</span><b class="race-num" data-to="1">~$1</b></div>
-        <div class="race-track"><i></i></div>
-      </div>
-      <p class="race-result"><b>Hasta 13×</b> más barato: con $13 haces ~13 anuncios en vez de 1.</p>
-      <p class="sp-note">O $0 siguiendo una de las metodologías del sistema</p>
-    </div>
-  </div>
-</section>
-
-<!-- ============ MÁS TESTEO = MEJORES CAMPAÑAS ============ -->
-<section class="alt" id="testeo">
+<!-- ============ LOS SISTEMAS ============ -->
+<section class="alt" id="sistemas">
   <div class="wrap">
-    <h2>Testea más ángulos. <span class="b">Encuentra más ganadores.</span></h2>
-    <p class="muted narrow-p">El sistema crea variaciones en video y en imagen para encontrar tus ganadores. Lo que cuesta es generar los clips: reeditarlos en otra versión es gratis.</p>
-
-    <figure class="xy" id="xy">
-      <figcaption class="xy-head">
-        <span class="xy-title">Anuncios ganadores encontrados</span>
-        <span class="xy-leg"><i class="l-ia"></i>Ads con IA <i class="l-no"></i>Ads normales</span>
-      </figcaption>
-      <svg viewBox="0 0 600 352" role="img" aria-label="Gráfico ilustrativo: con ads con IA los anuncios ganadores crecen rápido mes a mes; con ads normales crecen lento, alrededor de uno por mes.">
-        <defs>
-          <linearGradient id="xyFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C5F740" stop-opacity=".28"/><stop offset="1" stop-color="#C5F740" stop-opacity="0"/></linearGradient>
-        </defs>
-        <g class="xy-grid">
-          <line x1="64" y1="30" x2="580" y2="30"/><line x1="64" y1="100" x2="580" y2="100"/><line x1="64" y1="170" x2="580" y2="170"/><line x1="64" y1="240" x2="580" y2="240"/>
-          <line x1="236" y1="30" x2="236" y2="310"/><line x1="408" y1="30" x2="408" y2="310"/><line x1="580" y1="30" x2="580" y2="310"/>
-        </g>
-        <g class="xy-axis"><line x1="64" y1="30" x2="64" y2="310"/><line x1="64" y1="310" x2="580" y2="310"/></g>
-        <g class="xy-x"><text x="76" y="340">Inicio</text><text x="236" y="340">Mes 1</text><text x="408" y="340">Mes 2</text><text x="562" y="340">Mes 3</text></g>
-        <text class="xy-y" transform="translate(30 170) rotate(-90)">Ganadores</text>
-        <path class="xy-area" d="M64,306 C190,302 250,230 320,160 S470,52 580,44 L580,310 L64,310 Z"/>
-        <path class="xy-no" d="M64,306 L580,262"/>
-        <path class="xy-ia" d="M64,306 C190,302 250,230 320,160 S470,52 580,44"/>
-        <circle class="xy-dot ia" cx="580" cy="44" r="6"/>
-        <circle class="xy-dot no" cx="580" cy="262" r="5"/>
-        <g class="xy-tag ia"><rect x="84" y="40" width="262" height="46" rx="12"/><text x="215" y="70">20–30 anuncios al mes</text></g>
-        <g class="xy-tag no"><rect x="322" y="196" width="232" height="46" rx="12"/><text x="438" y="226">4 anuncios al mes</text></g>
-      </svg>
-      <p class="xy-note">Gráfico ilustrativo.</p>
-    </figure>
-
+    <h2 class="head-c">Un sistema de IA <span class="b">para cada parte de tu publicidad.</span></h2>
+    <p class="muted narrow-p">Tú conversas, decides y apruebas. Los sistemas hacen el trabajo pesado.</p>
+    <div class="sys">
+      <article class="card rv " style="--d:0"><div class="vz" aria-hidden="true"><div class="ang"><div><b>Objetivo de campaña</b><span>Ventas</span></div><div><b>Ángulo</b><span>Ahorra tiempo</span></div><div class="on"><b>Guion</b><span>Listo</span></div></div></div><div class="tx"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg></span><div><h3>Estrategia</h3><p>Investiga a tu cliente y encuentra qué decirle para que compre.</p></div></div></article>
+      <article class="card rv w4" style="--d:1"><div class="vz" aria-hidden="true"><div class="edit"><img class="ph" src="videos/ejemplo-cumbre-a.jpg" alt="" loading="lazy"><div class="tl"><div class="fr"><img src="sistemas/c2.jpg" alt="" loading="lazy"><img src="sistemas/c3.jpg" alt="" loading="lazy"><img src="sistemas/c4.jpg" alt="" loading="lazy"><img src="sistemas/c5.jpg" alt="" loading="lazy"><img src="sistemas/c7.jpg" alt="" loading="lazy"></div><div class="wv"><i style="--h:18%"></i><i style="--h:73%"></i><i style="--h:28%"></i><i style="--h:31%"></i><i style="--h:25%"></i><i style="--h:49%"></i><i style="--h:57%"></i><i style="--h:56%"></i><i style="--h:66%"></i><i style="--h:33%"></i><i style="--h:31%"></i><i style="--h:20%"></i><i style="--h:57%"></i><i style="--h:24%"></i><i style="--h:78%"></i><i style="--h:38%"></i><i style="--h:51%"></i><i style="--h:25%"></i><i style="--h:29%"></i><i style="--h:49%"></i><i style="--h:48%"></i><i style="--h:74%"></i><i style="--h:34%"></i><i style="--h:55%"></i><i style="--h:18%"></i><i style="--h:34%"></i><i style="--h:27%"></i><i style="--h:71%"></i><i style="--h:46%"></i><i style="--h:63%"></i><i style="--h:43%"></i><i style="--h:25%"></i><i style="--h:31%"></i><i style="--h:36%"></i><i style="--h:72%"></i><i style="--h:30%"></i><i style="--h:73%"></i><i style="--h:20%"></i><i style="--h:29%"></i><i style="--h:23%"></i><i style="--h:55%"></i><i style="--h:50%"></i><i style="--h:65%"></i><i style="--h:59%"></i></div><div class="sb"><span>Intenso</span><span>Sin amargura</span><span>Tu ritual</span></div><span class="hd"></span></div></div></div><div class="tx"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="12.5" height="12" rx="2.5"/><path d="M15.5 10.5L21 7.5v9l-5.5-3"/></svg></span><div><h3>Creación de anuncios</h3><p>De la idea al video editado: guion, avatar, voz, música y subtítulos. Sin grabarte.</p></div></div></article>
+      <article class="card rv " style="--d:0"><div class="vz" aria-hidden="true"><div class="fan"><img src="estaticos/cumbre-intenso.webp?v=2" alt="" loading="lazy"><img src="estaticos/cumbre-ritual.webp?v=2" alt="" loading="lazy"><img src="estaticos/cumbre-le-ganan-al-dia.webp?v=2" alt="" loading="lazy"></div></div><div class="tx"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4 3.5 2.5L16 12l4.5 4"/></svg></span><div><h3>Anuncios de imagen</h3><p>Convierte tu anuncio en imágenes listas para publicar.</p></div></div></article>
+      <article class="card rv " style="--d:1"><div class="vz" aria-hidden="true"><div class="vers"><figure><img src="sistemas/s1.jpg" alt="" loading="lazy"><figcaption>A</figcaption></figure><figure><img src="sistemas/s4.jpg" alt="" loading="lazy"><figcaption>B</figcaption></figure><figure><img src="sistemas/s5.jpg" alt="" loading="lazy"><figcaption>C</figcaption></figure></div></div><div class="tx"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5V6A2.5 2.5 0 0 0 13 3.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></svg></span><div><h3>Variaciones</h3><p>El mismo anuncio con otro hook o en otro formato.</p></div></div></article>
+      <article class="card rv " style="--d:2"><div class="vz" aria-hidden="true"><div class="mt"><div><img src="videos/ejemplo-dental.jpg" alt="" loading="lazy"><i style="--w:34%"></i><em>Bajo</em></div><div class="on"><img src="videos/ejemplo-serum.jpg" alt="" loading="lazy"><i style="--w:92%"></i><em>Ganador</em></div><div><img src="videos/ejemplo-ingles.jpg" alt="" loading="lazy"><i style="--w:55%"></i><em>Medio</em></div></div></div><div class="tx"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-4M12 16V6M17 16V9"/></svg></span><div><h3>Análisis de métricas</h3><p>Le pasas tus resultados y te dice qué anuncio va ganando.</p></div></div></article>
+      <article class="card rv w6" style="--d:0"><div class="vz" aria-hidden="true"><div class="sc"><svg viewBox="0 0 600 236" preserveAspectRatio="none"><defs><linearGradient id="scF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C5F740" stop-opacity=".32"/><stop offset="1" stop-color="#C5F740" stop-opacity="0"/></linearGradient></defs><path d="M0,222 C170,216 260,196 350,140 S500,46 600,22 L600,236 L0,236 Z" fill="url(#scF)"/><path class="ln" pathLength="1" d="M0,222 C170,216 260,196 350,140 S500,46 600,22"/></svg><div class="dec"><span><i></i>Apagar</span><span><i></i>Mantener</span><span><i></i>Escalar</span></div></div></div><div class="tx"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l5.5-5.5 3.5 3.5L20 8"/><path d="M14.5 7.5H20V13"/></svg></span><div><h3>Escalado</h3><p>Te ayuda a decidir qué apagar, qué mantener y a qué subirle el presupuesto.</p></div></div></article>
+    </div>
+    <p class="fine-print">Imágenes ilustrativas.</p>
+    <p class="instead">Lo que le pagarías a una agencia, <span class="hl">ahora lo haces tú con IA.</span></p>
   </div>
 </section>
 
-<!-- ============ PARA QUIÉN + QUÉ LOGRARÁS ============ -->
-<section>
-  <div class="wrap split">
+<!-- ============ LOS MÓDULOS ============ -->
+<section id="modulos">
+  <div class="wrap route">
     <div>
-      <h2>Dos perfiles, un sistema.</h2>
-      <div class="who">
-        <article>
-          <span class="n">01</span>
-          <h3>Emprendedores y anunciantes</h3>
-          <p>Inviertes en publicidad y necesitas más creatividades para probar, encontrar ganadores y escalar. El sistema te las produce en volumen, sin grabarte ni pagar producción.</p>
-        </article>
-        <article>
-          <span class="n">02</span>
-          <h3>Freelancers y proveedores</h3>
-          <p>Quieres vender anuncios con IA a negocios. El sistema te da un proceso repetible para entregar anuncios de calidad, rápido y sin que las herramientas caras se coman tu ganancia.</p>
-        </article>
-      </div>
+      <h2>Lo que vas a aprender, <span class="b">paso a paso.</span></h2>
+      <p class="muted">Una ruta completa: desde preparar tu negocio hasta escalar tus campañas, a tu ritmo.</p>
     </div>
-    <div>
-      <h2>Qué lograrás con el sistema.</h2>
-      <ul class="checks">
-        <li>Tener ángulos y guiones pensados para vender, sin saber de copywriting.</li>
-        <li>Crear anuncios hiperrealistas que generan confianza, sin grabarte ni pagar producción.</li>
-        <li>Tener un avatar con la misma cara en todas las escenas.</li>
-        <li>Sacar decenas de versiones de cada anuncio, en video y en imagen.</li>
-        <li>Crear anuncios para productos, servicios y generación de leads.</li>
-        <li>Usarlo en tu negocio o vender anuncios a tus clientes.</li>
-      </ul>
-    </div>
+    <ol class="mods">
+      <li class="rv"><span class="no">1</span><div class="card"><h3>Prepara tu negocio</h3><p>Instala tus sistemas y enséñales qué vendes, a quién y qué te hace diferente.</p></div></li>
+      <li class="rv"><span class="no">2</span><div class="card"><h3>Estrategia y guiones</h3><p>Encuentra el ángulo correcto y escribe anuncios que le hablen a tu cliente.</p></div></li>
+      <li class="rv"><span class="no">3</span><div class="card"><h3>Crea tus anuncios con IA</h3><p>De la idea al video editado, sin cámaras, actores ni editores.</p></div></li>
+      <li class="rv"><span class="no">4</span><div class="card"><h3>Publica tu primera campaña</h3><p>Configura tu cuenta y lanza tus anuncios en Meta, paso a paso.</p></div></li>
+      <li class="rv"><span class="no">5</span><div class="card"><h3>Entiende tus métricas</h3><p>Aprende qué números mirar y descubre si estás ganando o perdiendo dinero.</p></div></li>
+      <li class="rv"><span class="no">6</span><div class="card"><h3>Optimiza y escala</h3><p>Decide qué apagar, varía lo que funciona y sube el presupuesto con criterio.</p></div></li>
+      <li class="rv"><span class="no">7</span><div class="card"><h3>Consigue clientes</h3><p>Qué ofrecer, cuánto cobrar y cómo encontrar negocios que necesitan anuncios.</p></div></li>
+      <li class="rv last"><span class="no"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 3.500 4.500v14C7 18.500 10 19 12 20.500c2-1.500 5-2 8.500-2v-14C17 4.500 14 5 12 6.500z"/><path d="M12 6.500v14"/></svg></span><div class="card"><h3>Biblioteca de ejemplos</h3><p>Anuncios creados de principio a fin para distintos tipos de negocio.</p><div class="thumbs" aria-hidden="true"><img src="videos/ejemplo-dental.jpg" alt="" loading="lazy"><img src="videos/ejemplo-serum.jpg" alt="" loading="lazy"><img src="videos/ejemplo-cumbre-a.jpg" alt="" loading="lazy"><img src="videos/ejemplo-termo-b.jpg" alt="" loading="lazy"><img src="videos/ejemplo-ingles.jpg" alt="" loading="lazy"></div></div></li>
+    </ol>
   </div>
 </section>
 
-<!-- ============ LA OFERTA (sistema + curso + soporte + precio + CTA) ============ -->
+<!-- ============ QUIÉN ENSEÑA ============ -->
+<section class="alt" id="nicolai">
+  <div class="wrap split mid">
+    <div>
+      <h2>Soy Nicolai. <span class="b">Te enseño lo que hago.</span></h2>
+      <p class="muted">Llevo 6 años trabajando con Facebook Ads y ayudando a emprendedores y empresarios a escalar sus ventas con publicidad.</p>
+      <p class="muted">En el programa te enseño mi proceso y te entrego los sistemas que uso.</p>
+    </div>
+    <img class="me" src="nicolai-trabajando.jpg" alt="Nicolai trabajando en su computadora" width="720" height="720" loading="lazy">
+  </div>
+  <div class="wrap">
+    <h3 class="yt-t">Personas con las que he trabajado</h3>
+    <div class="rail yts">
+      <figure><button class="yt" type="button" data-id="Y7gkwBidicQ" aria-label="Reproducir: $7.000 en 30 días"><img src="https://i.ytimg.com/vi/Y7gkwBidicQ/hqdefault.jpg" alt=""><span class="play" aria-hidden="true"></span></button><figcaption><b>$7.000 en 30 días</b><span class="muted">Testimonio · ventas con Meta Ads</span></figcaption></figure>
+      <figure><button class="yt" type="button" data-id="i5mlVeEfSVc" aria-label="Reproducir: $15.000 al mes"><img src="https://i.ytimg.com/vi/i5mlVeEfSVc/hqdefault.jpg" alt=""><span class="play" aria-hidden="true"></span></button><figcaption><b>$15.000 al mes</b><span class="muted">Testimonio · ventas con Meta Ads</span></figcaption></figure>
+      <figure><button class="yt" type="button" data-id="d4Gdk4famHM" aria-label="Reproducir: Escalar ventas"><img src="https://i.ytimg.com/vi/d4Gdk4famHM/hqdefault.jpg" alt=""><span class="play" aria-hidden="true"></span></button><figcaption><b>Escalar ventas</b><span class="muted">Asesoría completa</span></figcaption></figure>
+      <figure><button class="yt" type="button" data-id="4niTxVp7wkE" aria-label="Reproducir: Estrategia para escalar"><img src="https://i.ytimg.com/vi/4niTxVp7wkE/hqdefault.jpg" alt=""><span class="play" aria-hidden="true"></span></button><figcaption><b>Estrategia para escalar</b><span class="muted">Asesoría completa</span></figcaption></figure>
+      <figure><button class="yt" type="button" data-id="DRidTXxMCII" aria-label="Reproducir: Mejorar el rendimiento"><img src="https://i.ytimg.com/vi/DRidTXxMCII/hqdefault.jpg" alt=""><span class="play" aria-hidden="true"></span></button><figcaption><b>Mejorar el rendimiento</b><span class="muted">Asesoría completa</span></figcaption></figure>
+      <figure><button class="yt" type="button" data-id="RKr8eZUMYBg" aria-label="Reproducir: Vender productos digitales"><img src="https://i.ytimg.com/vi/RKr8eZUMYBg/hqdefault.jpg" alt=""><span class="play" aria-hidden="true"></span></button><figcaption><b>Vender productos digitales</b><span class="muted">Asesoría completa</span></figcaption></figure>
+    </div>
+    <a class="zoom shot" href="dentistas/metricas-meta.png"><img src="dentistas/metricas-meta.png" alt="Captura del Administrador de anuncios de Meta: 581 clientes potenciales a $0,35 cada uno" width="567" height="303" loading="lazy"></a>
+    <p class="fine-print">Son clientes y campañas con los que he trabajado, no alumnos del programa. Cada negocio es distinto y no garantizamos resultados.</p>
+  </div>
+</section>
+
+<!-- ============ PARA QUIÉN ============ -->
+<section id="para-quien">
+  <div class="wrap">
+    <h2 class="head-c">Es para ti <span class="b">si estás en uno de estos puntos.</span></h2>
+    <div class="who">
+      <article class="card rv" style="--d:0"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v9.5h16V10"/><path d="M3 10l2-5.5h14L21 10a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M10 19.5v-5h4v5"/></svg></span><h3>Ya vendes e inviertes en anuncios.</h3><p>Quieres más anuncios, tomar mejores decisiones y escalar.</p></article>
+      <article class="card rv" style="--d:1"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4.5h12l-2.5 4 2.5 4H5"/></svg></span><h3>Ya tienes tu oferta y quieres clientes.</h3><p>Quieres empezar con publicidad sin ir a ciegas.</p></article>
+      <article class="card rv" style="--d:2"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.700 2 7.500 6"/></svg></span><h3>Eres freelancer.</h3><p>Quieres conseguir clientes para tu servicio o crear anuncios para otros negocios.</p></article>
+    </div>
+    <p class="not-for"><b>No es para ti</b> si todavía no tienes nada que vender o si buscas ventas sin invertir en publicidad.</p>
+  </div>
+</section>
+
+<!-- ============ LA OFERTA ============ -->
 <section class="alt" id="inscripcion">
   <div class="wrap narrow">
     <h2>Por solo $97, <span class="b">esto es todo lo que obtienes.</span></h2>
-    <p class="muted">Te llevas el <b class="hl">Sistema Avatar Ads</b> para siempre, el curso para implementarlo paso a paso y soporte cuando lo necesites.</p>
-
+    <p class="muted">Aprendes el proceso, recibes los sistemas y tienes a quién preguntarle.</p>
     <div class="stack">
-      <div class="stack-head"><span>Avatar Ads 1.0</span><span>Acceso de por vida</span></div>
-
+      <div class="stack-head"><span>Programa Avatar Ads</span><span>Acceso de por vida</span></div>
       <ul class="stack-list">
-        <li class="main"><span class="ok"></span><div><b>Sistema Avatar Ads + todas sus futuras actualizaciones <s>Valor $497</s></b><span>Tu máquina de anuncios: el sistema que usamos para crear anuncios, de la idea al video editado. Es tuyo para siempre, con guía de instalación paso a paso y cada mejora que le hagamos, sin pagar más. Incluye todos los skills del sistema, los mismos que usamos para crear nuestros anuncios.</span></div></li>
-        <li><span class="ok"></span><div><b>Curso Avatar Ads <s>Valor $197</s></b><span>Aprende a implementar el sistema paso a paso, a tu ritmo.</span></div></li>
-        <li><span class="ok"></span><div><b>Soporte <s>Valor $97</s></b><span>Feedback de tus anuncios y ayuda si te trabas en el sistema.</span></div></li>
+        <li class="main"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 3.500 4.500v14C7 18.500 10 19 12 20.500c2-1.500 5-2 8.500-2v-14C17 4.500 14 5 12 6.500z"/><path d="M12 6.500v14"/></svg></span><div><b>El programa completo <s>Valor $197</s></b><span>Todos los módulos, de preparar tu negocio a escalar tus campañas. Cada módulo nuevo se suma a tu acceso sin pagar más.</span></div></li>
+        <li><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="12.5" height="12" rx="2.5"/><path d="M15.5 10.5L21 7.5v9l-5.5-3"/></svg></span><div><b>Los sistemas de IA <s>Valor $497</s></b><span>Los mismos que usamos para crear nuestros anuncios, con guía de instalación y todas sus futuras actualizaciones.</span></div></li>
+        <li><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span><div><b>Soporte <s>Valor $97</s></b><span>Feedback de tus anuncios y ayuda si te trabas.</span></div></li>
       </ul>
-
       <div class="stack-total">
         <div class="price">$97<small>pago único</small></div>
-        <a class="btn" href="https://pay.hotmart.com/G108061829I?checkoutMode=10">Quiero el sistema · $97
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg>
-        </a>
-        <p class="wa-line">¿Tienes dudas antes de entrar? <a class="wa-link" href="https://wa.me/593990763150?text=Hola%20Nicolai%2C%20tengo%20una%20duda%20sobre%20Avatar%20Ads" target="_blank" rel="noopener">Escríbeme por WhatsApp</a></p>
+        <a class="btn" href="https://pay.hotmart.com/G108061829I?checkoutMode=10">Quiero entrar · $97 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+        <a class="btn-ghost wa-link" href="https://wa.me/593990763150?text=Hola%20Nicolai%2C%20tengo%20una%20duda%20sobre%20el%20programa%20Avatar%20Ads" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/></svg>Tengo una duda</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ WHATSAPP: hablar con el creador (28 oct 2026) ============ -->
-<section>
-  <div class="wrap narrow">
-    <div class="wa">
-      <img src="nicolai.webp" alt="Nicolai, creador de Avatar Ads" width="240" height="240" loading="lazy">
-      <h2>¿Te quedó alguna duda? <span class="b">Escríbeme.</span></h2>
-      <p>Sin bots ni asistentes: me escribes a mí, Nicolai, el creador de Avatar Ads, y te respondo personalmente.</p>
-      <a class="btn-ghost wa-link" href="https://wa.me/593990763150?text=Hola%20Nicolai%2C%20tengo%20una%20duda%20sobre%20Avatar%20Ads" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/></svg>Hablar con Nicolai por WhatsApp</a>
-    </div>
-  </div>
-</section>
-
-<!-- ============ FAQ ============ -->
-<section class="alt">
+<!-- ============ PREGUNTAS ============ -->
+<section id="preguntas">
   <div class="wrap narrow">
     <h2>Preguntas frecuentes.</h2>
     <div class="faq">
-      <details><summary>¿Qué estoy comprando exactamente?</summary><p>El Sistema Avatar Ads, tuyo para siempre y con todas sus futuras actualizaciones, el curso para implementarlo y el soporte.</p></details>
-      <details><summary>¿Me entregan los skills?</summary><p>Sí. Te llevas todos los skills del sistema, los mismos que usamos para crear nuestros anuncios, listos para usar en Claude Code, con todas sus futuras actualizaciones.</p></details>
+      <details><summary>¿Qué estoy comprando exactamente?</summary><p>Un programa para aprender a conseguir clientes y ventas con Facebook Ads usando inteligencia artificial. Incluye los módulos, los sistemas de IA y el soporte.</p></details>
+      <details><summary>¿Recibo todo el primer día?</summary><p>Al entrar recibes los módulos 1 a 3 y los sistemas para crear tus anuncios y revisar tus resultados. El sistema de escalado, los módulos 4 a 7 y la biblioteca de ejemplos se van sumando a tu acceso, sin pagar más.</p></details>
+      <details><summary>¿Necesito experiencia con Facebook Ads?</summary><p>No tienes que ser experto. Lo que sí necesitas es un negocio, una oferta o un servicio que quieras vender.</p></details>
+      <details><summary>¿Esto reemplaza a una agencia?</summary><p>Te da los sistemas y el criterio para hacer tú mismo ese trabajo. Si ya tienes una agencia, te sirve para producir más anuncios y entender mejor sus decisiones.</p></details>
+      <details><summary>¿Qué necesito para usar los sistemas?</summary><p>Una computadora (Windows o Mac), una cuenta de Claude con un plan que incluya Claude Code (el plan Pro cuesta unos $20 al mes) y una cuenta de Google con acceso a Google Flow para generar los videos. La guía de instalación te muestra cómo dejarlo todo listo.</p></details>
+      <details><summary>¿El presupuesto de anuncios está incluido?</summary><p>No. Lo que inviertes en publicidad lo pagas directo a Meta, desde tu propia cuenta.</p></details>
       <details><summary>¿Cuánto tardo en crear un anuncio?</summary><p>Una vez instalado el sistema, puedes crear un anuncio en unos 30 minutos. El tiempo exacto depende de tu computadora.</p></details>
-      <details><summary>¿Qué pasa cuando incremente el precio?</summary><p>Si el precio sube más adelante, nada cambia para ti: mantienes tu acceso de por vida y recibes todas las actualizaciones sin pagar más.</p></details>
-      <details><summary>¿Necesito saber de copywriting o de anuncios?</summary><p>No. El Sistema Avatar Ads te guía con preguntas para definir el ángulo, el guion y el llamado a la acción de cada anuncio.</p></details>
-      <details><summary>¿Qué necesito para usar el sistema?</summary><p>Una computadora (Windows o Mac), una cuenta de Claude con un plan que incluya Claude Code (el plan Pro cuesta unos $20 al mes) y una cuenta de Google con acceso a Google Flow para generar los videos. La guía de instalación te muestra cómo dejarlo todo listo.</p></details>
-      <details><summary>¿Necesito herramientas costosas?</summary><p>No. Te enseño un sistema económico con alternativas de bajo costo: cada anuncio te sale unas 13 veces más barato que en otras herramientas, y puedes empezar con el plan gratuito.</p></details>
-      <details><summary>¿Puedo vender este servicio?</summary><p>Sí. Puedes usar el sistema para crear anuncios para tu negocio o para tus clientes.</p></details>
+      <details><summary>¿Me garantizan ventas?</summary><p>No. Los resultados dependen de tu oferta, tu mercado y tu ejecución. El programa te da un proceso para probar anuncios y decidir con datos.</p></details>
+      <details><summary>¿Qué pasa si el precio sube?</summary><p>Nada cambia para ti: mantienes tu acceso de por vida y recibes las actualizaciones sin pagar más.</p></details>
     </div>
   </div>
 </section>
@@ -771,20 +601,19 @@ fbq('track', 'PageView');
 <section class="final">
   <div class="wrap narrow">
     <img class="final-logo" src="logo-avatar-ads.webp" alt="" width="900" height="330" loading="lazy">
-    <h2>Entra hoy. <span class="b">Quédate para siempre.</span></h2>
-    <p class="muted" style="margin-bottom:22px">Crea anuncios con IA que escalan tus ventas, 13 veces más económicos y sin conocimientos técnicos.</p>
-    <a class="btn" href="https://pay.hotmart.com/G108061829I?checkoutMode=10">Quiero el sistema · $97
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg>
-    </a>
+    <h2>Tu publicidad, <span class="b">en tus manos.</span></h2>
+    <p class="muted">Aprende a crear tus anuncios con IA y a decidir qué hacer con ellos. Si tienes dudas, me escribes a mí: sin bots ni asistentes.</p>
+    <a class="btn" href="https://pay.hotmart.com/G108061829I?checkoutMode=10">Quiero entrar · $97 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+    <a class="btn-ghost wa-link" href="https://wa.me/593990763150?text=Hola%20Nicolai%2C%20tengo%20una%20duda%20sobre%20el%20programa%20Avatar%20Ads" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/></svg>Hablar con Nicolai por WhatsApp</a>
   </div>
-  <footer>© 2026 Avatar Ads</footer>
+  <footer>© 2026 Avatar Ads<br>Este sitio no es parte de Meta ni está respaldado por Meta.</footer>
 </section>
 
 <!-- Barra fija (solo móvil) -->
 <div class="sticky" id="sticky">
   <div class="in">
-    <div class="p"><b>Avatar Ads</b>tu máquina de anuncios</div>
-    <a class="btn" href="#inscripcion">Conoce el sistema</a>
+    <div class="p"><b>Avatar Ads</b>Facebook Ads con IA</div>
+    <a class="btn" href="#inscripcion">Ver el programa</a>
   </div>
 </div>
 
@@ -808,7 +637,7 @@ fbq('track', 'PageView');
   // Videos: se reproducen en silencio al entrar en pantalla y se pausan al salir.
   // "Activar sonido" reinicia ese video con audio y silencia los demás.
   const vsl = document.getElementById("vsl");
-  const vids = [...document.querySelectorAll(".video-slot video:not(#vsl)")];
+  const vids = [...document.querySelectorAll("#car video")];
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const btnOf = (v) => v.parentElement.querySelector(".snd");
   function setSound(v, on){
@@ -938,45 +767,26 @@ fbq('track', 'PageView');
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") vslSend(); });
   addEventListener("pagehide", vslSend);
 
-  // Costo por anuncio: un mosaico por anuncio
-  document.querySelectorAll(".tiles").forEach((t) => {
-    const n = +t.dataset.n, maybe = +(t.dataset.maybe || 0);
-    for (let i = 0; i < n + maybe; i++) {
-      const el = document.createElement("i");
-      if (i >= n) el.className = "maybe";
-      el.style.setProperty("--i", i);
-      t.appendChild(el);
-    }
-  });
-  // Animaciones al entrar en pantalla (gráfico XY y mosaicos)
-  const anim = [document.getElementById("spend"), document.getElementById("xy"), document.getElementById("machine")];
+  // Animaciones al entrar en pantalla
+  const anim = [...document.querySelectorAll(".rv")];
   if ("IntersectionObserver" in window && !reduce) {
     const aio = new IntersectionObserver((entries) => entries.forEach((e) => {
       if (e.isIntersecting) { e.target.classList.add("in"); aio.unobserve(e.target); }
-    }), { threshold: 0.35 });
+    }), { threshold: 0.2 });
     anim.forEach((el) => aio.observe(el));
   } else anim.forEach((el) => el.classList.add("in"));
 
-  // Carrera de costo: los contadores suben a la misma velocidad que sus barras
-  const race = document.getElementById("spend");
-  const fmt = (v) => "$" + v.toFixed(2).replace(".", ",");
-  if (race && "IntersectionObserver" in window && !reduce) {
-    const nums = [...race.querySelectorAll(".race-num")];
-    nums.forEach((n) => n.textContent = fmt(0));
-    const rio = new IntersectionObserver((entries) => {
-      if (!entries.some((e) => e.isIntersecting)) return;
-      rio.disconnect();
-      const t0 = performance.now() + 200, perSec = 13 / 3.2;
-      const step = (now) => {
-        const el = Math.max(0, now - t0) / 1000;
-        let done = true;
-        nums.forEach((n) => { const to = +n.dataset.to, v = Math.min(to, el * perSec); n.textContent = v < to ? fmt(v) : "~$" + to; if (v < to) done = false; });
-        if (!done) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    }, { threshold: 0.35 });
-    rio.observe(race);
-  }
+  // Videos de YouTube: el reproductor se carga recién al tocar la miniatura
+  document.querySelectorAll(".yt").forEach((b) => b.addEventListener("click", () => {
+    const f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + b.dataset.id + "?autoplay=1&rel=0";
+    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    f.allowFullscreen = true;
+    f.title = b.getAttribute("aria-label");
+    b.replaceChildren(f);
+    vids.forEach((o) => setSound(o, false)); pauseVsl();
+    if (window.fbq) fbq("trackCustom", "VerVideoYoutube");
+  }, { once: true }));
 
   // Visor de capturas: toca una imagen para verla completa
   const lb = document.getElementById("lightbox");
